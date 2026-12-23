@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#e5f3ff"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <path d="M0 420 L180 260 L420 380 L640 220 L860 360 L1200 260 L1200 800 L0 800Z" fill="#6b8e4e"/>
+  <path d="M0 560 L200 450 L420 520 L640 430 L860 520 L1200 450 L1200 800 L0 800Z" fill="#4d6f3a"/>
+  <path d="M520 360 C560 430 560 520 600 580 C640 640 690 700 720 800 L500 800 C520 700 500 640 520 580 C540 520 500 430 520 360Z" fill="#bfdbfe"/>
+  <path d="M560 390 C600 450 610 520 640 580 C670 640 730 700 760 800 L720 800 C690 700 640 640 600 580 C560 520 560 430 520 360Z" fill="#93c5fd" opacity=".8"/>
+  <path d="M450 800 C470 740 520 720 600 740 C700 760 760 730 820 800Z" fill="#7fb3d5"/>
+  <g fill="#365314"><ellipse cx="180" cy="560" rx="45" ry="80"/><ellipse cx="980" cy="540" rx="55" ry="90"/></g>
+  <text x="60" y="760" font-family="Georgia,serif" font-size="42" fill="#1f2937">Abrano / Zefo Waterfall — highland cascade (illustrative)</text>
+</svg>

@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#dff6ff"/></linearGradient>
+    <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6b8f4e"/><stop offset="100%" stop-color="#3f6a3a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="980" cy="120" r="58" fill="#fde68a"/>
+  <path d="M0 470 L150 320 L320 420 L520 240 L760 390 L980 260 L1200 360 L1200 800 L0 800Z" fill="url(#hill)"/>
+  <path d="M0 560 L180 470 L360 530 L560 420 L760 520 L980 430 L1200 500 L1200 800 L0 800Z" fill="#567a45"/>
+  <path d="M0 640 C180 610 280 700 470 680 C660 660 760 740 980 700 C1080 680 1140 700 1200 690 L1200 800 L0 800Z" fill="#8fb36a"/>
+  <g fill="#f8fafc" stroke="#334155" stroke-width="3">
+    <rect x="430" y="470" width="70" height="90" rx="4"/><rect x="520" y="450" width="90" height="110" rx="4"/>
+    <rect x="630" y="485" width="65" height="75" rx="4"/><rect x="710" y="455" width="80" height="105" rx="4"/>
+  </g>
+  <g fill="#d4af37"><circle cx="565" cy="430" r="10"/><path d="M565 440v35M550 455h30" stroke="#d4af37" stroke-width="4"/></g>
+  <text x="60" y="760" font-family="Georgia,serif" font-size="42" fill="#1f2937">Worabe, Silte Zone — Highland gateway (illustrative local scene)</text>
+</svg>

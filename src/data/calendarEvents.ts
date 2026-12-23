@@ -1,0 +1,58 @@
+import type { CalendarEvent } from "./types";
+
+export const calendarEvents: CalendarEvent[] = [
+  {
+    id: "eid-fitr-2027",
+    title: "Eid al-Fitr",
+    type: "religious",
+    month: 3,
+    gregorian: "March 2027 (date to be confirmed)",
+    ethiopian: "መጋቢት 2019 ዓ.ም",
+    description: "Community prayers, family gatherings and shared meals across Worabe.",
+  },
+  {
+    id: "eid-adha-2027",
+    title: "Eid al-Adha",
+    type: "religious",
+    month: 5,
+    gregorian: "May 2027 (date to be confirmed)",
+    ethiopian: "ግንቦት 2019 ዓ.ም",
+    description: "One of the largest annual gatherings in Worabe and Silte Zone.",
+  },
+  {
+    id: "mawlid-2027",
+    title: "Mawlid celebrations",
+    type: "religious",
+    month: 8,
+    gregorian: "August 2027 (date to be confirmed)",
+    ethiopian: "ነሐሴ 2019 ዓ.ም",
+    description: "Religious gatherings, recitation and community meals.",
+  },
+  {
+    id: "silte-culture-week",
+    title: "Silte Culture Week",
+    type: "cultural",
+    month: 10,
+    gregorian: "October 2027",
+    ethiopian: "ጥቅምት 2020 ዓ.ም",
+    description: "Textiles, music, food and heritage displays in Worabe.",
+  },
+  {
+    id: "meskel-2027",
+    title: "Meskel",
+    type: "religious",
+    month: 9,
+    gregorian: "September 2027",
+    ethiopian: "መስከረም 2020 ዓ.ም",
+    description: "Orthodox celebration marked by bonfires and community gatherings.",
+  },
+  {
+    id: "worabe-trade-fair",
+    title: "Worabe Trade & Investment Fair",
+    type: "municipal",
+    month: 11,
+    gregorian: "November 2027",
+    ethiopian: "ህዳር 2020 ዓ.ም",
+    description: "Local businesses, investors and civic leaders meet in Worabe.",
+  },
+];

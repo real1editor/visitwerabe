@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "Home",
+    "news": "News",
+    "destinations": "Destinations",
+    "hotels": "Hotels",
+    "culture": "Culture",
+    "gallery": "Gallery",
+    "ai": "Werabe AI",
+    "invest": "Invest",
+    "calendar": "Calendar",
+    "plan": "Plan",
+    "contact": "Contact"
+  },
+  "common": {
+    "exploreDestinations": "Explore Destinations",
+    "discoverCulture": "Discover Silte Culture",
+    "language": "Language",
+    "toggleTheme": "Toggle theme",
+    "menu": "Menu",
+    "close": "Close",
+    "installApp": "Install app",
+    "skipToContent": "Skip to content",
+    "gregorian": "Gregorian",
+    "ec": "E.C.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "send": "Send",
+    "tryAgain": "Try again"
+  },
+  "home": {
+    "heroEyebrow": "Heart of Silte Zone • Central Ethiopia",
+    "heroTitle": "Welcome to Werabe!",
+    "heroDescription": "Highland hospitality, living Silte heritage and a rising gateway between Addis Ababa and southern Ethiopia."
+  },
+  "quick": {
+    "destinations": "Explore Destinations",
+    "destinationsNote": "Lakes, highlands & heritage",
+    "culture": "Discover Culture",
+    "cultureNote": "Living Silte traditions",
+    "hotels": "Find Your Stay",
+    "hotelsNote": "Hotels & guesthouses",
+    "plan": "Plan Your Visit",
+    "planNote": "Routes & essentials"
+  },
+  "ticker": {
+    "liveUpdates": "Live updates"
+  },
+  "news": {
+    "featuredStory": "Featured story",
+    "readFull": "Read full story",
+    "latest": "Latest updates",
+    "search": "Search stories",
+    "noResults": "No stories match your search.",
+    "allUpdates": "All updates",
+    "cultureEvents": "Culture & Events",
+    "tourism": "Tourism",
+    "infrastructure": "Infrastructure",
+    "announcements": "Announcements"
+  },
+  "calendar": {
+    "all": "All",
+    "religious": "Religious",
+    "cultural": "Cultural",
+    "municipal": "Municipal"
+  },
+  "newsletter": {
+    "placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "festivalAlerts": "Festival & news alerts",
+    "note": "No spam. Confirm local event dates before travel."
+  },
+  "footer": {
+    "explore": "Explore",
+    "plan": "Plan",
+    "festivalAlerts": "Festival alerts",
+    "intro": "Discover Worabe and the Silte Zone: culture, highlands, hospitality and opportunity."
+  },
+  "map": {
+    "title": "Silte Zone map",
+    "note": "Woredas, towns and landmarks; confirm routes locally."
+  },
+  "video": {
+    "title": "Featured videos and virtual stories",
+    "watch": "Watch the landscapes and heritage"
+  },
+  "culinary": {
+    "title": "Silt'e culinary and hospitality showcase",
+    "note": "Qocho, Bulla, Atekana, coffee and the shared table."
+  },
+  "invest": {
+    "context": "Institutional and civic context",
+    "sources": "Reference sources"
+  },
+  "studio": {
+    "choose": "Choose image",
+    "filter": "Filter garments",
+    "all": "All",
+    "women": "Female",
+    "men": "Male"
+  }
+}

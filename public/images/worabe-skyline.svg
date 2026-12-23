@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fff7ed"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect x="0" y="560" width="1200" height="240" fill="#d6c7a1"/>
+  <g fill="#f8fafc" stroke="#78716c" stroke-width="4">
+    <rect x="170" y="340" width="220" height="260" rx="8"/>
+    <rect x="450" y="300" width="320" height="300" rx="8"/>
+    <rect x="830" y="360" width="200" height="240" rx="8"/>
+  </g>
+  <path d="M560 300 h100 v-70 h40 v70 h70 v-30 h-210z" fill="#d4af37"/>
+  <circle cx="610" cy="250" r="18" fill="#0f766e"/>
+  <path d="M610 270v70M585 295h50" stroke="#0f766e" stroke-width="6"/>
+  <g fill="#94a3b8"><rect x="500" y="430" width="60" height="170"/><rect x="660" y="430" width="60" height="170"/></g>
+  <text x="60" y="760" font-family="Georgia,serif" font-size="42" fill="#44403c">Worabe civic &amp; mosque skyline — community landmarks (illustrative)</text>
+</svg>

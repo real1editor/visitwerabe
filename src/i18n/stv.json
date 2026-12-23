@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "መነሻ",
+    "news": "ዜና",
+    "destinations": "መዳረሻ",
+    "hotels": "ሆቴል",
+    "culture": "ባህል",
+    "gallery": "ምስል",
+    "ai": "ወራቤ AI",
+    "invest": "ኢንቨስት",
+    "calendar": "የቀን መቁጠሪያ",
+    "plan": "እቅድ",
+    "contact": "አግኙን"
+  },
+  "common": {
+    "exploreDestinations": "መዳረሻዎችን አስሱ",
+    "discoverCulture": "የሲልቴ ባህልን ይወቁ",
+    "language": "ቋንቋ",
+    "toggleTheme": "ገጽታ ቀይር",
+    "menu": "ምናሌ",
+    "close": "ዝጋ",
+    "installApp": "መተግበሪያ ጫን",
+    "skipToContent": "ወደ ዋና ይዘት ዝለል",
+    "gregorian": "ግሪጎሪያን",
+    "ec": "እ.ኤ.አ.",
+    "previous": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "page": "ገጽ",
+    "send": "ላክ",
+    "tryAgain": "እንደገና ሞክር"
+  },
+  "home": {
+    "heroEyebrow": "የሲልቴ ዞን ልብ • መካከለኛው ኢትዮጵያ",
+    "heroTitle": "ባይ ገዛ ወራቤ!",
+    "heroDescription": "የሀይላንድ መስተንግዶ፣ የቀጥታ የሲልቴ ባህል እና ከአዲስ አበባ ወደ ደቡብ ኢትዮጵያ የሚወስድ ዋና መግቢያ።"
+  },
+  "quick": {
+    "destinations": "መዳረሻዎችን አስሱ",
+    "destinationsNote": "ሀይቆች፣ ተራሮችና ቅርሶች",
+    "culture": "ባህልን ይወቁ",
+    "cultureNote": "የሲልቴ ባህላዊ ወጎች",
+    "hotels": "የማረፊያ ይፈልጉ",
+    "hotelsNote": "ሆቴሎችና እንግዳ ማረፊያዎች",
+    "plan": "ጉዞዎን ያቅዱ",
+    "planNote": "መንገዶችና አስፈላጊ ነገሮች"
+  },
+  "ticker": {
+    "liveUpdates": "የቀጥታ ዜናዎች"
+  },
+  "news": {
+    "featuredStory": "ዋና ዜና",
+    "readFull": "ሙሉ ዜናውን ያንብቡ",
+    "latest": "የቅርብ ጊዜ ዝማኔዎች",
+    "search": "ዜና ፈልግ",
+    "noResults": "ከፍለጋዎ ጋር የሚዛመድ ዜና አልተገኘም።",
+    "allUpdates": "ሁሉም ዝማኔዎች",
+    "cultureEvents": "ባህልና ዝግጅቶች",
+    "tourism": "ቱሪዝም",
+    "infrastructure": "መሠረተ ልማት",
+    "announcements": "ማስታወቂያዎች"
+  },
+  "calendar": {
+    "all": "ሁሉም",
+    "religious": "ሃይማኖታዊ",
+    "cultural": "ባህላዊ",
+    "municipal": "የከተማ"
+  },
+  "newsletter": {
+    "placeholder": "የኢሜል አድራሻዎ",
+    "subscribe": "ይመዝገቡ",
+    "festivalAlerts": "የበዓልና ዜና ማስታወቂያዎች",
+    "note": "ምንም አስፈላጊ ያልሆነ ኢሜል የለም። የዝግጅት ቀናትን በአካባቢው ያረጋግጡ።"
+  },
+  "footer": {
+    "explore": "ያስሱ",
+    "plan": "ያቅዱ",
+    "festivalAlerts": "የበዓል ማስታወቂያዎች",
+    "intro": "ወራቤንና የሲልቴ ዞንን ያግኙ፡ ባህል፣ ተራሮች፣ መስተንግዶና ዕድሎች።"
+  },
+  "map": {
+    "title": "የሲልቴ ዞን ካርታ",
+    "note": "ወረዳዎች፣ ከተሞችና መልክዓ ምድሮች፤ መንገዶችን በአካባቢው ያረጋግጡ።"
+  },
+  "video": {
+    "title": "ተመራጭ ቪዲዮዎችና ምናባዊ ታሪኮች",
+    "watch": "መልክዓ ምድሮችንና ቅርስን ይመልከቱ"
+  },
+  "culinary": {
+    "title": "የሲልጥኛ ምግብና እንግዳ ተቀባይነት ማሳያ",
+    "note": "ቆጮ፣ ቡላ፣ አተካና፣ ቡናና የጋራ ገበታ።"
+  },
+  "invest": {
+    "context": "ተቋማዊና ማህበረሰባዊ አውድ",
+    "sources": "የማጣቀሻ ምንጮች"
+  },
+  "studio": {
+    "choose": "ምስል ይምረጡ",
+    "filter": "ልብሶችን አጣሩ",
+    "all": "ሁሉም",
+    "women": "ሴቶች",
+    "men": "ወንዶች"
+  }
+}

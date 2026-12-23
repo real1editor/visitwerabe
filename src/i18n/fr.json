@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "news": "Actualités",
+    "destinations": "Destinations",
+    "hotels": "Hôtels",
+    "culture": "Culture",
+    "gallery": "Galerie",
+    "ai": "IA Werabe",
+    "invest": "Investir",
+    "calendar": "Calendrier",
+    "plan": "Planifier",
+    "contact": "Contact"
+  },
+  "common": {
+    "exploreDestinations": "Explorer les destinations",
+    "discoverCulture": "Découvrir la culture Silte",
+    "language": "Langue",
+    "toggleTheme": "Changer de thème",
+    "menu": "Menu",
+    "close": "Fermer",
+    "installApp": "Installer l'application",
+    "skipToContent": "Aller au contenu",
+    "gregorian": "Grégorien",
+    "ec": "È. éth.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page",
+    "send": "Envoyer",
+    "tryAgain": "Réessayer"
+  },
+  "home": {
+    "heroEyebrow": "Cœur de la zone de Silte • Éthiopie centrale",
+    "heroTitle": "Bienvenue à Werabe !",
+    "heroDescription": "Hospitalité des hauts plateaux, patrimoine vivant de Silte et porte d'entrée entre Addis-Abeba et le sud de l'Éthiopie."
+  },
+  "quick": {
+    "destinations": "Explorer les destinations",
+    "destinationsNote": "Lacs, montagnes et patrimoine",
+    "culture": "Découvrir la culture",
+    "cultureNote": "Traditions vivantes de Silte",
+    "hotels": "Trouver un hébergement",
+    "hotelsNote": "Hôtels et pensions",
+    "plan": "Préparer sa visite",
+    "planNote": "Itinéraires et essentiels"
+  },
+  "ticker": {
+    "liveUpdates": "En direct"
+  },
+  "news": {
+    "featuredStory": "À la une",
+    "readFull": "Lire l'article complet",
+    "latest": "Dernières actualités",
+    "search": "Rechercher des actualités",
+    "noResults": "Aucune actualité ne correspond à votre recherche.",
+    "allUpdates": "Toutes les actualités",
+    "cultureEvents": "Culture et événements",
+    "tourism": "Tourisme",
+    "infrastructure": "Infrastructures",
+    "announcements": "Annonces"
+  },
+  "calendar": {
+    "all": "Tous",
+    "religious": "Religieux",
+    "cultural": "Culturel",
+    "municipal": "Municipal"
+  },
+  "newsletter": {
+    "placeholder": "Votre adresse e-mail",
+    "subscribe": "S'abonner",
+    "festivalAlerts": "Alertes festivals et actualités",
+    "note": "Pas de spam. Confirmez les dates localement."
+  },
+  "footer": {
+    "explore": "Explorer",
+    "plan": "Planifier",
+    "festivalAlerts": "Alertes festivals",
+    "intro": "Découvrez Worabe et la zone de Silte : culture, plateaux, hospitalité et opportunités."
+  },
+  "map": {
+    "title": "Carte de la zone de Silte",
+    "note": "Districts, villes et sites ; confirmez les itinéraires localement."
+  },
+  "video": {
+    "title": "Vidéos et histoires virtuelles à la une",
+    "watch": "Découvrir les paysages et le patrimoine"
+  },
+  "culinary": {
+    "title": "Gastronomie et hospitalité Silt'e",
+    "note": "Qocho, Bulla, Atekana, café et table partagée."
+  },
+  "invest": {
+    "context": "Contexte institutionnel et civique",
+    "sources": "Sources de référence"
+  },
+  "studio": {
+    "choose": "Choisir une image",
+    "filter": "Filtrer les tenues",
+    "all": "Toutes",
+    "women": "Femmes",
+    "men": "Hommes"
+  }
+}

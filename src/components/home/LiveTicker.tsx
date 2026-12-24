@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { news } from "@/data/news";
@@ -15,20 +15,30 @@ export function LiveTicker() {
   const { t } = useI18n();
   const items = [...news, ...news];
   return (
-    <div className="border-y border-white/10 bg-charcoal py-3">
-      <div className="wrap flex items-center gap-4 overflow-hidden">
-        <span className="flex shrink-0 items-center gap-2 rounded-full bg-crimson px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-white" /> {t("ticker.liveUpdates")}
-        </span>
-        <div className="ticker-track relative flex-1 overflow-hidden">
-          <div className="ticker-move flex w-max animate-marquee gap-8">
-            {items.map((item, index) => (
-              <Link key={`${item.slug}-${index}`} href={`/news/${item.slug}`} className="flex items-center gap-3 whitespace-nowrap text-xs">
-                <span className="rounded-full bg-gold/10 px-2 py-1 text-[10px] uppercase tracking-wider text-gold">{t(categoryKeys[item.category])}</span>
-                <span className="text-white/80">{item.title}</span>
-                <span className="text-white/60"><span className="text-gold">{t("common.ec")}</span> {item.ethiopianDate} · <span className="text-gold">{t("common.gregorian")}</span> {item.date}</span>
-              </Link>
-            ))}
+    <div className="bg-obsidian px-4 py-5 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1680px]">
+        <div className="flex items-center gap-4 overflow-hidden rounded-full border border-border bg-[#141312] px-3 py-2.5 sm:px-4">
+          <span className="flex shrink-0 items-center gap-2.5 rounded-full bg-[#1a1412] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-crimson" />
+            </span>
+            <span className="text-crimson">Live</span>
+            <span className="hidden text-white/80 sm:inline">Updates</span>
+          </span>
+          <div className="ticker-track relative min-w-0 flex-1 overflow-hidden">
+            <div className="ticker-move flex w-max animate-marquee gap-10 pr-10">
+              {items.map((item, index) => (
+                <Link key={`${item.slug}-${index}`} href={`/news/${item.slug}`} className="group flex items-center gap-3 whitespace-nowrap text-[12px]">
+                  <span className="font-medium text-white/85 transition group-hover:text-white">{item.title}</span>
+                  <span className="rounded-sm bg-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                    {t(categoryKeys[item.category])}
+                  </span>
+                  <span className="text-white/35">•</span>
+                  <span className="text-white/45">{item.date}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>

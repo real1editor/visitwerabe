@@ -7,8 +7,9 @@ import stv from "@/i18n/stv.json";
 import ar from "@/i18n/ar.json";
 import fr from "@/i18n/fr.json";
 
-export type Lang = "en" | "am" | "stv" | "ar" | "fr";
-const dicts: Record<Lang, unknown> = { en, am, stv, ar, fr };
+export type Lang = "en" | "am" | "stv" | "ar" | "fr" | "om";
+// Oromo falls back to English copy until a dedicated translation is added.
+const dicts: Record<Lang, unknown> = { en, am, stv, ar, fr, om: en };
 
 type Ctx = { lang: Lang; setLang: (lang: Lang) => void; t: (key: string) => string };
 const I18nContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: () => "" });

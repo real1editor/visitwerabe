@@ -6,19 +6,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#0B0D10",
-        charcoal: "#14171D",
-        gold: "#D4AF37",
+        obsidian: "#0B0B0A",
+        charcoal: "#161513",
+        "charcoal-light": "#1C1A18",
+        gold: "#EAB308",
+        "gold-muted": "#C9941A",
         crimson: "#DC2626",
         alabaster: "#F8FAFC",
+        border: "#262420",
+        "border-subtle": "#1F1D1A",
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
-        ethiopic: ["var(--font-ethiopic)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        ethiopic: ["var(--font-ethiopic)", "Noto Sans Ethiopic", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 40px rgba(212,175,55,0.18)",
+        glow: "0 0 40px rgba(234,179,8,0.16)",
+        card: "0 8px 32px rgba(0,0,0,0.35)",
       },
       keyframes: {
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },

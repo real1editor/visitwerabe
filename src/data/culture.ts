@@ -1,87 +1,180 @@
-import type { CultureTopic } from "./types";
+﻿import type { CultureTopic, CulinaryTradition } from "./types";
 
-const img = (id: string, _w = 1600) => {
-  if (/lake|water|dam|wetland|fish/i.test(id)) return "/images/silte-lake.svg";
-  if (/waterfall/i.test(id)) return "/images/abrano-waterfall.svg";
-  if (/weav|cotton|textile|garment|attire|cloth/i.test(id)) return "/images/enset-hospitality.svg";
-  if (/mosque|church|city|town|urban|office|museum|architecture/i.test(id)) return "/images/worabe-skyline.svg";
-  return "/images/worabe-city.svg";
+const img = {
+  city: "/images/worabe-city.svg",
+  skyline: "/images/worabe-skyline.svg",
+  lake: "/images/silte-lake.svg",
+  waterfall: "/images/abrano-waterfall.svg",
+  enset: "/images/enset-hospitality.svg",
 };
 
 export const cultureTopics: CultureTopic[] = [
   {
     id: "language",
-    title: "Silte language & identity",
-    intro: "Silt'e (ስልጥኛ) is a Semitic language spoken across Silte Zone.",
+    title: "Silt'e Language & Identity",
+    intro: "Silt'e (ስልጥኛ) is a Semitic language spoken across the Silt'e Zone, carrying the memory, humor, and everyday rhythm of the community.",
     body: [
-      "Language carries proverbs, songs, family histories and the everyday rhythm of Silte life.",
-      "Worabe is a multilingual town where Silt'e, Amharic, Oromo and Arabic are all heard in markets and mosques.",
+      "Language is the living thread of Silt'e identity. Through Silt'e, families pass down proverbs, songs, place names, and histories that connect Werabe to the wider zone and to generations before it.",
+      "Werabe is a multilingual town where Silt'e, Amharic, and other Ethiopian languages meet in markets, schools, mosques, and offices. Hearing Silt'e in daily life is part of what makes a visit feel rooted and real.",
     ],
-    image: img("photo-1456513080510-7bf3a84b82f8"),
+    image: img.city,
   },
   {
-    id: "lineages",
-    title: "Silt'e lineages & communities",
-    intro: "Azernet, Berbere, Alichcho, Wuriro, Melga/Ulbareg and Silt'i/Summusilt'i shape the social fabric.",
+    id: "faith-community",
+    title: "Faith, Community & Celebration",
+    intro: "Faith and community life shape Werabe's calendar, hospitality, and public spaces.",
     body: [
-      "Lineage names are living maps of family, settlement and shared memory across the Silte highlands.",
-      "Local histories differ by community; visitors SHOULD ask elders and cultural centres for the accounts appropriate to the place they are visiting.",
+      "Mosques, community gatherings, and religious learning are central to Werabe's social fabric. Major celebrations bring families together across the zone, filling streets and homes with generosity and shared meals.",
+      "Visitors are often welcomed warmly. The best way to experience these moments is with respect: dress modestly, ask before photographing, and follow local guidance during prayer and family events.",
     ],
-    image: "/images/worabe-skyline.svg",
+    image: img.skyline,
   },
   {
-    id: "architecture",
-    title: "Traditional architecture",
-    intro: "Highland homes, stone walls and communal spaces shape the Silte landscape.",
+    id: "weaving-architecture",
+    title: "Weaving, Craft & Traditional Architecture",
+    intro: "Hand-woven textiles, basketry, and highland building traditions express Silt'e skill and beauty.",
     body: [
-      "Traditional houses use local stone, timber and thatch, adapted to cool highland weather.",
-      "Village layouts often centre on shared courtyards, livestock enclosures and spaces for coffee and conversation.",
+      "Silte craftsmanship is visible in colorful woven garments, embroidered borders, baskets, and household objects. These are not only decorative—they carry social meaning for weddings, festivals, and everyday dignity.",
+      "Traditional highland homes and compounds respond to climate and community life, using local materials and layouts that support family, livestock, and hospitality. The Silt'e Cultural Museum in Werabe is the best place to see these traditions up close.",
     ],
-    image: img("photo-1511818966892-d7d671e672a2"),
+    image: img.enset,
   },
   {
-    id: "textiles",
-    title: "Weaving & attire",
-    intro: "Hand-woven cotton, embroidered shawls and ceremonial dress are living Silte craft.",
+    id: "coffee-hospitality",
+    title: "Coffee, Food & Highland Hospitality",
+    intro: "In Werabe, hospitality is served slowly: through buna, enset dishes, and a shared table.",
     body: [
-      "Hand-woven cotton, embroidered borders, Kuta shawls and carefully finished seams carry family and community patterns into everyday and ceremonial dress.",
-      "Weavers produce cloth for everyday wear, weddings, religious festivals and market trade; the Silte Style AI studio offers a playful, demo-only preview using a visitor's photo.",
+      "The coffee ceremony is a daily act of welcome. Guests are invited to sit, talk, and share time as coffee is roasted, ground, and brewed—an experience that turns a visit into a relationship.",
+      "Silt'e highland cuisine is built around enset and local dairy, grains, and spices. Meals are often communal, and visitors who accept with respect are met with genuine warmth.",
     ],
-    image: img("photo-1528459801416-a9e53bbf4e17"),
+    image: img.enset,
+  },
+];
+
+export const festivals = [
+  {
+    id: "eid-al-fitr",
+    name: "Eid al-Fitr",
+    localName: "ዒድ አል ፈጥር",
+    timing: "End of Ramadan (Islamic calendar)",
+    description:
+      "A joyous celebration marking the end of Ramadan. In Werabe, families gather for communal prayer, festive meals, new clothes, and visits that strengthen community bonds.",
+    image: img.skyline,
   },
   {
-    id: "music",
-    title: "Music, dance & celebration",
-    intro: "Weddings, Eid gatherings and harvest celebrations bring music into public life.",
-    body: [
-      "Call-and-response singing, drums and communal dance mark major family and religious occasions.",
-      "Visitors are often welcomed into celebrations; always ask before filming or photographing.",
-    ],
-    image: img("photo-1523580494863-6f3031224c94"),
+    id: "eid-al-adha-arefa",
+    name: "Eid al-Adha (Arefa)",
+    localName: "ዒድ አል አድሐ / አረፋ",
+    timing: "Dhul Hijjah (Islamic calendar)",
+    description:
+      "A major festival of faith and generosity observed across the Silt'e Zone. The day is marked by prayer, sharing food, and supporting those in need, with Werabe's mosques and neighborhoods full of life.",
+    image: img.city,
   },
   {
-    id: "food",
-    title: "Highland cuisine",
-    intro: "Enset, honey, coffee and shared platters define the Silte table.",
-    body: [
-      "Enset is a highland staple: fermented qocho and bulla are prepared with care and served with honey, dairy and roasted coffee.",
-      "Meals are often shared from a common platter, and guests are served first; visitors SHOULD accept with both hands and thank their hosts warmly.",
-    ],
-    image: img("photo-1447933601403-0c6688de566e"),
+    id: "malkoza",
+    name: "Malkoza Festival",
+    localName: "ማልኮዛ",
+    timing: "Annual (local cultural calendar)",
+    description:
+      "A vibrant Silt'e cultural celebration featuring traditional music, dance, dress, and community pride. Malkoza brings together people from across the zone to honor heritage and shared identity.",
+    image: img.enset,
+  },
+  {
+    id: "mewlid",
+    name: "Mawlid (Mewlid)",
+    localName: "መውሊድ",
+    timing: "Rabi' al-Awwal (Islamic calendar)",
+    description:
+      "A commemoration of the Prophet's birth observed with gatherings, recitation, and communal meals. In Werabe, Mawlid brings neighborhoods together in reflection and celebration.",
+    image: img.skyline,
+  },
+  {
+    id: "ashura",
+    name: "Ashura",
+    localName: "አሹራ",
+    timing: "Muharram (Islamic calendar)",
+    description:
+      "A significant religious day observed by Muslim communities in the Silt'e Zone with prayer and communal remembrance.",
+    image: img.city,
+  },
+  {
+    id: "meskel",
+    name: "Meskel",
+    localName: "መስቀል",
+    timing: "Meskerem 17 (Ethiopian calendar)",
+    description:
+      "The Ethiopian finding-of-the-true-cross celebration, observed by Christian communities with gatherings and the Demera bonfire tradition.",
+    image: img.enset,
+  },
+  {
+    id: "silte-cultural-day",
+    name: "Silt'e Cultural Day",
+    localName: "የስልጤ ባህል ቀን",
+    timing: "Annual (local calendar)",
+    description:
+      "A celebration of Silt'e heritage featuring traditional dress, music, crafts, language, and food. It is a proud showcase of identity and a welcoming moment for visitors.",
+    image: img.enset,
+  },
+  {
+    id: "werabe-market-day",
+    name: "Werabe Saturday Market Day",
+    localName: "የወራቤ ቅዳሜ ገበያ",
+    timing: "Every Saturday",
+    description:
+      "The weekly market is a cultural event in its own right—where trade, food, textiles, and social life come together in the heart of Werabe.",
+    image: img.city,
+  },
+];
+
+export const culinaryTraditions: CulinaryTradition[] = [
+  {
+    id: "wesero-kocho",
+    name: "Wesero / Kocho",
+    localName: "ወሰሮ / ቆጮ",
+    description: "A staple food made from enset (false banana), carefully processed and fermented. Kocho is a centerpiece of Silt'e highland cuisine, often served with spiced butter, meat, or dairy.",
+    image: img.enset,
+  },
+  {
+    id: "bulla",
+    name: "Bulla",
+    localName: "ቡላ",
+    description: "A fine enset product used to make a soft porridge or drink, valued for its nourishing quality and often prepared for guests and special occasions.",
+    image: img.enset,
+  },
+  {
+    id: "ayib",
+    name: "Ayib (Fresh Cheese)",
+    localName: "አይብ",
+    description: "Mild fresh cheese commonly served alongside kocho and spicy dishes, balancing flavors and reflecting the area's dairy traditions.",
+    image: img.enset,
+  },
+  {
+    id: "kitfo",
+    name: "Kitfo",
+    localName: "ክትፎ",
+    description: "Minced beef seasoned with spiced butter and mitmita, served in variations from raw to lightly cooked. A celebratory dish offered to honored guests.",
+    image: img.city,
+  },
+  {
+    id: "buna",
+    name: "Buna (Coffee Ceremony)",
+    localName: "ቡና",
+    description: "The Ethiopian coffee ceremony is a symbol of welcome in Werabe. Beans are roasted, ground, and brewed in a jebena, served in rounds that invite conversation and connection.",
+    image: img.enset,
   },
 ];
 
 export const heritageTimeline = [
-  { era: "Early trade routes", text: "Silte highlands sat along routes linking the central plateau with southern markets." },
-  { era: "Islamic scholarship", text: "Mosques and learning centres shaped Worabe's religious and civic life." },
-  { era: "Silte Zone", text: "Silte became a distinct zone within Ethiopia's federal structure." },
-  { era: "Central Ethiopia", text: "Silte Zone is now part of Central Ethiopia Regional State." },
+  { era: "Early Roots", text: "Silte communities settled the fertile highlands, developing farming, trade, and strong social ties." },
+  { era: "Trade & Faith", text: "The area grew through regional trade routes and Islamic scholarship that shaped learning and community life." },
+  { era: "Silte Zone Formation", text: "The Silt'e Zone was established, affirming the people's administrative and cultural identity." },
+  { era: "Werabe as Capital", text: "Werabe emerged as the zone's administrative, commercial, and service center in Central Ethiopia." },
+  { era: "A Growing Gateway", text: "Today Werabe is expanding in education, health, hospitality, and tourism as a welcoming gateway to the Silt'e Zone." },
 ];
 
 export const historicalLeaders = [
-  { name: "Silte community elders", text: "Customary leaders and elders continue to guide land, family and conflict matters." },
-  { name: "Religious scholars", text: "Mosque and church leaders have long shaped education, charity and community cohesion." },
-  { name: "Artisans & weavers", text: "Craft families pass weaving, pottery and building knowledge from generation to generation." },
-  { name: "Community memory keepers", text: "Elders, families and local cultural centres preserve lineage histories and milestone stories; confirm details locally before publication." },
+  { name: "Haji Aliye", text: "A revered religious and community figure in Werabe's memory, associated with faith, guidance, and local heritage." },
+  { name: "Silt'e Community Elders", text: "Elders and lineage leaders who preserve customary knowledge, mediate community matters, and pass on tradition." },
+  { name: "Local Scholars & Teachers", text: "Religious and modern educators who have shaped Werabe's reputation as a center of learning." },
+  { name: "Artisans & Weavers", text: "Craft families who keep Silt'e textile, basketry, and building traditions alive across generations." },
 ];
-

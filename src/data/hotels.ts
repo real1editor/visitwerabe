@@ -1,8 +1,105 @@
-import { hotelsOne } from "./hotels-1";
-import { hotelsTwo } from "./hotels-2";
-import { hotelsThree } from "./hotels-3";
-import type { Hotel } from "./types";
+﻿import type { Hotel } from "./types";
 
-export const hotels: Hotel[] = [...hotelsOne, ...hotelsTwo, ...hotelsThree];
+const img = {
+  hotel: "/images/worabe-skyline.svg",
+  room: "/images/worabe-city.svg",
+  resort: "/images/silte-lake.svg",
+};
+
+export const hotels: Hotel[] = [
+  {
+    slug: "sunrise-hotel-werabe",
+    name: "Sunrise Hotel Werabe",
+    tier: "Premium",
+    location: "Werabe town center",
+    locationTag: "Werabe",
+    summary: "A leading central hotel in Werabe offering comfortable rooms, dining, and a reliable base for business and leisure travelers.",
+    amenities: ["Wi-Fi", "Restaurant", "Conference/meeting space", "Parking", "Hot water", "24-hour reception"],
+    priceRange: "ETB 2,500 – 4,500 (confirm directly)",
+    phone: "Confirm with hotel reception",
+    image: img.hotel,
+    status: "open",
+  },
+  {
+    slug: "sunrise-lodge-gerbeber",
+    name: "Sunrise Lodge Gerbeber",
+    tier: "Comfort",
+    location: "Gerbeber area, near Werabe",
+    locationTag: "Gerbeber",
+    summary: "A relaxed lodge-style stay near Werabe with a quieter setting, suited for visitors who want calm close to the city.",
+    amenities: ["Restaurant", "Garden/outdoor seating", "Parking", "Hot water", "Breakfast"],
+    priceRange: "ETB 1,800 – 3,200 (confirm directly)",
+    phone: "Confirm with lodge reception",
+    image: img.room,
+    status: "open",
+  },
+  {
+    slug: "riyad-hotel",
+    name: "Riyad Hotel",
+    tier: "Comfort",
+    location: "Werabe",
+    locationTag: "Werabe",
+    summary: "A practical city hotel known for accessible service and a convenient location for exploring Werabe and the Silte Zone.",
+    amenities: ["Wi-Fi", "Restaurant", "Parking", "24-hour reception", "Room service"],
+    priceRange: "ETB 1,200 – 2,500 (confirm directly)",
+    phone: "Confirm with hotel reception",
+    image: img.room,
+    status: "open",
+  },
+  {
+    slug: "worabe-park-hotel",
+    name: "Worabe Park Hotel",
+    tier: "Comfort",
+    location: "Werabe",
+    locationTag: "Werabe",
+    summary: "A comfortable town hotel offering a friendly stay close to Werabe's main roads, market, and civic landmarks.",
+    amenities: ["Wi-Fi", "Restaurant", "Parking", "Hot water", "Breakfast"],
+    priceRange: "ETB 1,500 – 2,800 (confirm directly)",
+    phone: "Confirm with hotel reception",
+    image: img.hotel,
+    status: "open",
+  },
+  {
+    slug: "burak-hotel-restaurant",
+    name: "Burak Hotel & Restaurant",
+    tier: "Comfort",
+    location: "Werabe",
+    locationTag: "Werabe",
+    summary: "A popular hotel-and-restaurant option in Werabe, convenient for travelers who value on-site dining and central access.",
+    amenities: ["Restaurant", "Wi-Fi", "Parking", "Breakfast", "Hot water"],
+    priceRange: "ETB 1,200 – 2,400 (confirm directly)",
+    phone: "Confirm with hotel reception",
+    image: img.room,
+    status: "open",
+  },
+  {
+    slug: "worabe-mehari-hotel",
+    name: "Worabe Mehari Hotel",
+    tier: "Guesthouse",
+    location: "Werabe",
+    locationTag: "Werabe",
+    summary: "A budget-friendly local stay for visitors looking for simple accommodation and easy access to town services.",
+    amenities: ["Breakfast", "Parking", "24-hour reception", "Local meals"],
+    priceRange: "ETB 800 – 1,800 (confirm directly)",
+    phone: "Confirm with hotel reception",
+    image: img.room,
+    status: "open",
+  },
+  {
+    slug: "be-deneb-resort-project",
+    name: "Be-Deneb Resort Project",
+    tier: "Resort (Planned)",
+    location: "Silte Zone (planned)",
+    locationTag: "Silte Zone",
+    summary: "A planned resort development signaling growing hospitality investment in the Silte Zone's tourism future.",
+    amenities: ["Planned resort facilities", "Hospitality investment", "Tourism destination (planned)"],
+    priceRange: "Not yet open — project listing",
+    phone: "Contact Silte Zone Culture & Tourism / investment desk",
+    image: img.resort,
+    status: "planned",
+  },
+];
+
 export const getHotel = (slug: string) => hotels.find((item) => item.slug === slug);
-export const hotelTiers = ["Premium", "Comfort", "Guesthouse"] as const;
+export const hotelTiers = ["Premium", "Comfort", "Guesthouse", "Resort (Planned)"] as const;
+export const hotelLocations = ["All", "Werabe", "Gerbeber", "Silte Zone"] as const;

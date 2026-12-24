@@ -7,7 +7,7 @@
     "culture": "Culture",
     "gallery": "Galerie",
     "ai": "IA Werabe",
-    "invest": "Investir",
+    "invest": "Investir à Werabe",
     "calendar": "Calendrier",
     "plan": "Planifier",
     "contact": "Contact"
@@ -27,7 +27,9 @@
     "next": "Suivant",
     "page": "Page",
     "send": "Envoyer",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "quickGuide": "Guide rapide",
+    "quickGuideBody": "Utilisez ce site pour découvrir les destinations, la culture, les hôtels, les événements et les opportunités d’investissement de Werabe. Changez de langue à tout moment depuis le menu globe."
   },
   "home": {
     "heroEyebrow": "Cœur de la zone de Silte • Éthiopie centrale",
@@ -75,7 +77,17 @@
     "explore": "Explorer",
     "plan": "Planifier",
     "festivalAlerts": "Alertes festivals",
-    "intro": "Découvrez Worabe et la zone de Silte : culture, plateaux, hospitalité et opportunités."
+    "intro": "Découvrez Worabe et la zone de Silte : culture, plateaux, hospitalité et opportunités.",
+    "planVisit": "Préparer votre visite",
+    "gettingToWerabe": "Aller à Werabe",
+    "whenToVisit": "Quand visiter",
+    "whereToStay": "Où séjourner",
+    "summary": "Werabe est le cœur des hauts plateaux de la zone de Silte, en Éthiopie centrale : une ville accueillante de culture, de savoir et d’hospitalité quotidienne. Découvrez d’ici les personnes, les lieux et les histoires qui rendent la région inoubliable.",
+    "newsletterTitle": "Recevez les nouvelles de Werabe par e-mail",
+    "newsletterNote": "Histoires, événements et actualités voyage de Werabe. Pas de spam.",
+    "bottomLeft": "Visit Werabe, Werabe, État régional d’Éthiopie centrale",
+    "copyright": "© 2019 E.C. / 2026 Visit Werabe",
+    "engineeredBy": "Conçu par"
   },
   "map": {
     "title": "Carte de la zone de Silte",
@@ -99,5 +111,50 @@
     "all": "Toutes",
     "women": "Femmes",
     "men": "Hommes"
+  },
+  "data": {
+    "destinations": {
+      "title": "Destinations",
+      "subtitle": "Explore Silte Zone",
+      "all": "All places",
+      "distance": "Distance",
+      "elevation": "Elevation",
+      "bestTime": "Best time",
+      "highlights": "Highlights",
+      "towns": "Town administrations",
+      "woredas": "Woredas"
+    },
+    "hotels": {
+      "title": "Hotels & Stays",
+      "subtitle": "Where to stay in Werabe",
+      "amenities": "Amenities",
+      "price": "Price range",
+      "location": "Location",
+      "open": "Open",
+      "planned": "Planned"
+    },
+    "news": {
+      "title": "News & Updates",
+      "readMore": "Read full story",
+      "categories": {
+        "all": "All updates",
+        "culture": "Culture & Events",
+        "tourism": "Tourism",
+        "infrastructure": "Infrastructure",
+        "announcement": "Announcements"
+      }
+    },
+    "culture": {
+      "title": "Culture & Heritage",
+      "festivals": "Festivals",
+      "cuisine": "Culinary traditions",
+      "timeline": "Heritage timeline"
+    },
+    "invest": {
+      "title": "Invest in Werabe",
+      "pillars": "Investment pillars",
+      "contact": "Contact",
+      "leadership": "Leadership"
+    }
   }
 }

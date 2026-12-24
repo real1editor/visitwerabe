@@ -1,47 +1,71 @@
 "use client";
 
 import { useState } from "react";
+import { CalendarDays, Moon, Landmark, Building2 } from "lucide-react";
 import { calendarEvents } from "@/data/calendarEvents";
-import { useI18n } from "@/i18n/I18nProvider";
 
 const filters = ["all", "religious", "cultural", "municipal"] as const;
+type Filter = (typeof filters)[number];
+
+const icons: Record<string, typeof CalendarDays> = {
+  religious: Moon,
+  cultural: Landmark,
+  municipal: Building2,
+};
 
 export function CalendarList() {
-  const { t } = useI18n();
-  const [type, setType] = useState<(typeof filters)[number]>("all");
+  const [type, setType] = useState<Filter>("all");
   const visible = [...calendarEvents]
     .filter((event) => type === "all" || event.type === type)
     .sort((a, b) => a.month - b.month);
 
   return (
-    <div className="wrap py-16">
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t("calendar.all")}>
-        {filters.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setType(item)}
-            aria-pressed={type === item}
-            className={`rounded-full border px-4 py-2 text-xs font-semibold ${type === item ? "border-gold bg-gold text-obsidian" : "border-white/15 text-white/70"}`}
-          >
-            {t(`calendar.${item}`)}
-          </button>
-        ))}
+    <section className="bg-[#0B0B0A] py-14 text-white sm:py-16">
+      <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap gap-3" role="group" aria-label="Calendar filters">
+          {filters.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setType(item)}
+              aria-pressed={type === item}
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold capitalize transition ${type === item ? "bg-[#EAB308] text-[#0B0B0A]" : "border border-[#3a3835] text-white/75 hover:border-[#EAB308]/50 hover:text-white"}`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-4">
+          {visible.map((event) => {
+            const Icon = icons[event.type] ?? CalendarDays;
+            return (
+              <article key={event.id} className="grid gap-5 rounded-[24px] border border-[#262420] bg-[#161513] p-6 md:grid-cols-[260px_1fr] md:gap-8 md:p-7">
+                <div className="border-b border-[#262420] pb-4 md:border-b-0 md:border-r md:pb-0 md:pr-8">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#EAB308]/20 bg-[#EAB308]/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EAB308]">
+                    <Icon className="h-3.5 w-3.5" />
+                    {event.type}
+                  </div>
+                  <p className="mt-4 text-sm font-medium text-white">
+                    <span className="text-white/40">Gregorian: </span>{event.gregorian}
+                  </p>
+                  <p className="mt-2 text-sm text-[#EAB308]/90" lang="am">
+                    <span className="text-white/40">E.C.: </span>{event.ethiopian}
+                  </p>
+                </div>
+                <div className="flex flex-col justify-center">
+                  <h2 className="font-display text-2xl font-semibold tracking-tight text-white">{event.title}</h2>
+                  <p className="mt-3 max-w-3xl text-base leading-8 text-white/65">{event.description}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <p className="mt-8 text-sm leading-7 text-white/45">
+          * Islamic holiday dates depend on moon sighting and may vary. Confirm locally before making travel plans.
+        </p>
       </div>
-      <div className="mt-8 grid gap-4">
-        {visible.map((event) => (
-          <article key={event.id} className="grid gap-4 rounded-2xl border border-white/10 bg-charcoal p-5 md:grid-cols-[180px_1fr]">
-            <div>
-              <p className="text-xs uppercase tracking-wider text-gold"><span className="sr-only">{t("common.gregorian")}: </span>{event.gregorian}</p>
-              <p className="mt-1 text-sm text-white/70" lang="am"><span className="sr-only">{t("common.ec")}: </span>{event.ethiopian}</p>
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold">{event.title}</h2>
-              <p className="muted mt-1 text-sm">{event.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { DestinationsExplorer } from "@/components/destinations/DestinationsExplorer";
 import { SilteZoneMap } from "@/components/destinations/SilteZoneMap";
-import { SectionHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Destinations",
-  description: "Explore Worabe, the Silte highlands, lakes, wetlands and heritage sites across Silte Zone.",
-  alternates: { canonical: "https://visitwerabe.vercel.app/destinations" },
-  openGraph: { url: "https://visitwerabe.vercel.app/destinations", title: "Destinations | Visit Werabe", description: "Highlands, lakes, wetlands and heritage across Silte Zone.", type: "website" },
-  twitter: { card: "summary_large_image", title: "Destinations | Visit Werabe", description: "Explore the landscapes and heritage of Silte Zone." },
+  title: "Destinations | Visit Werabe",
+  description: "Explore Werabe, the Silte highlands, lakes, waterfalls and heritage sites across Silte Zone.",
 };
 
 export default function DestinationsPage() {
   return (
     <>
-      <section className="border-b border-white/10 bg-charcoal py-16">
-        <div className="wrap">
-          <SectionHeader as="h1" eyebrow="Explore" title="Destinations across Silte Zone" description="City streets, highland ridges, wetlands, waterfalls, mosques and museums — all within reach of Worabe." />
+      <section className="border-b border-border bg-obsidian py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="h-px w-8 bg-gold/70" /> Explore Silte Zone
+          </p>
+          <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">Destinations</h1>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-white/65">
+            From the historic mosques and markets of Werabe to lakes, waterfalls, caves, and highland viewpoints—the Silt&apos;e Zone is a journey of culture and nature.
+          </p>
         </div>
       </section>
       <SilteZoneMap />

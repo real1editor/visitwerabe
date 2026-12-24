@@ -7,7 +7,7 @@
     "culture": "الثقافة",
     "gallery": "المعرض",
     "ai": "ذكاء ورابي",
-    "invest": "الاستثمار",
+    "invest": "استثمر في ورابي",
     "calendar": "التقويم",
     "plan": "خطط",
     "contact": "اتصل بنا"
@@ -27,7 +27,9 @@
     "next": "التالي",
     "page": "صفحة",
     "send": "إرسال",
-    "tryAgain": "حاول مرة أخرى"
+    "tryAgain": "حاول مرة أخرى",
+    "quickGuide": "دليل سريع",
+    "quickGuideBody": "استخدم هذا الموقع لاستكشاف وجهات ورابي وثقافتها وفنادقها وفعالياتها وفرص الاستثمار. يمكنك تغيير اللغة في أي وقت من قائمة الكرة الأرضية."
   },
   "home": {
     "heroEyebrow": "قلب منطقة سيلتي • وسط إثيوبيا",
@@ -75,7 +77,17 @@
     "explore": "استكشف",
     "plan": "خطط",
     "festivalAlerts": "تنبيهات المهرجانات",
-    "intro": "اكتشف ورابي ومنطقة سيلتي: الثقافة والمرتفعات والضيافة والفرص."
+    "intro": "اكتشف ورابي ومنطقة سيلتي: الثقافة والمرتفعات والضيافة والفرص.",
+    "planVisit": "خطط لزيارتك",
+    "gettingToWerabe": "الوصول إلى ورابي",
+    "whenToVisit": "متى تزور",
+    "whereToStay": "أين تقيم",
+    "summary": "ورابي هي قلب مرتفعات منطقة سيلتي في وسط إثيوبيا، مدينة ترحيبية تجمع الثقافة والتعليم وكرم الضيافة اليومي. ومن هنا اكتشف الناس والأماكن والقصص التي تجعل المنطقة لا تُنسى.",
+    "newsletterTitle": "احصل على أخبار وتحديثات ورابي عبر البريد",
+    "newsletterNote": "قصص وفعاليات وتحديثات السفر من ورابي. بلا رسائل مزعجة.",
+    "bottomLeft": "Visit Werabe، ورابي، ولاية وسط إثيوبيا الإقليمية",
+    "copyright": "© 2019 E.C. / 2026 Visit Werabe",
+    "engineeredBy": "تم التطوير بواسطة"
   },
   "map": {
     "title": "خريطة منطقة سيلتي",
@@ -99,5 +111,50 @@
     "all": "الكل",
     "women": "نساء",
     "men": "رجال"
+  },
+  "data": {
+    "destinations": {
+      "title": "Destinations",
+      "subtitle": "Explore Silte Zone",
+      "all": "All places",
+      "distance": "Distance",
+      "elevation": "Elevation",
+      "bestTime": "Best time",
+      "highlights": "Highlights",
+      "towns": "Town administrations",
+      "woredas": "Woredas"
+    },
+    "hotels": {
+      "title": "Hotels & Stays",
+      "subtitle": "Where to stay in Werabe",
+      "amenities": "Amenities",
+      "price": "Price range",
+      "location": "Location",
+      "open": "Open",
+      "planned": "Planned"
+    },
+    "news": {
+      "title": "News & Updates",
+      "readMore": "Read full story",
+      "categories": {
+        "all": "All updates",
+        "culture": "Culture & Events",
+        "tourism": "Tourism",
+        "infrastructure": "Infrastructure",
+        "announcement": "Announcements"
+      }
+    },
+    "culture": {
+      "title": "Culture & Heritage",
+      "festivals": "Festivals",
+      "cuisine": "Culinary traditions",
+      "timeline": "Heritage timeline"
+    },
+    "invest": {
+      "title": "Invest in Werabe",
+      "pillars": "Investment pillars",
+      "contact": "Contact",
+      "leadership": "Leadership"
+    }
   }
 }

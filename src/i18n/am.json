@@ -7,7 +7,7 @@
     "culture": "ባህል",
     "gallery": "ምስሎች",
     "ai": "ወራቤ AI",
-    "invest": "ኢንቨስት",
+    "invest": "በወራቤ ኢንቨስት ያድርጉ",
     "calendar": "የቀን መቁጠሪያ",
     "plan": "እቅድ",
     "contact": "አግኙን"
@@ -27,7 +27,9 @@
     "next": "ቀጣይ",
     "page": "ገጽ",
     "send": "ላክ",
-    "tryAgain": "እንደገና ሞክር"
+    "tryAgain": "እንደገና ሞክር",
+    "quickGuide": "ፈጣን መመሪያ",
+    "quickGuideBody": "የወራቤን መዳረሻዎች፣ ባህል፣ ሆቴሎች፣ ዝግጅቶች እና የኢንቨስትመንት እድሎችን ለማሰስ ይህን ጣቢያ ይጠቀሙ። ቋንቋን በማንኛውም ጊዜ ከሉል ምናሌ ይቀይሩ።"
   },
   "home": {
     "heroEyebrow": "የሲልቴ ዞን ልብ • መካከለኛው ኢትዮጵያ",
@@ -75,7 +77,17 @@
     "explore": "ያስሱ",
     "plan": "ያቅዱ",
     "festivalAlerts": "የበዓል ማስታወቂያዎች",
-    "intro": "ወራቤንና የሲልቴ ዞንን ያግኙ፡ ባህል፣ ተራሮች፣ መስተንግዶና ዕድሎች።"
+    "intro": "ወራቤንና የሲልቴ ዞንን ያግኙ፡ ባህል፣ ተራሮች፣ መስተንግዶና ዕድሎች።",
+    "planVisit": "ጉብኝትዎን ያቅዱ",
+    "gettingToWerabe": "ወደ ወራቤ መድረስ",
+    "whenToVisit": "መቼ መጎብኘት",
+    "whereToStay": "የት ማረፍ",
+    "summary": "ወራቤ በማዕከላዊ ኢትዮጵያ ክልል ውስጥ የስልጤ ዞን ልብ የሆነ ከተማ ነው፣ ባህል፣ ትምህርት እና የዕለት ተዕለት እንግዳ ተቀባይነት የሚገኝበት። ከዚህ ጀምሮ ክልሉን የሚያስታውሱ ሰዎችን፣ ቦታዎችን እና ታሪኮችን ያግኙ።",
+    "newsletterTitle": "የወራቤ ዜናና ዝመናዎችን በኢሜይል ያግኙ",
+    "newsletterNote": "ከወራቤ ታሪኮች፣ ዝግጅቶች እና የጉዞ ዝመናዎች። ስፓም የለም።",
+    "bottomLeft": "Visit Werabe, ወራቤ, ማዕከላዊ ኢትዮጵያ ክልላዊ መንግስት",
+    "copyright": "© 2019 ዓ.ም. / 2026 Visit Werabe",
+    "engineeredBy": "በ"
   },
   "map": {
     "title": "የሲልቴ ዞን ካርታ",
@@ -99,5 +111,50 @@
     "all": "ሁሉም",
     "women": "ሴቶች",
     "men": "ወንዶች"
+  },
+  "data": {
+    "destinations": {
+      "title": "Destinations",
+      "subtitle": "Explore Silte Zone",
+      "all": "All places",
+      "distance": "Distance",
+      "elevation": "Elevation",
+      "bestTime": "Best time",
+      "highlights": "Highlights",
+      "towns": "Town administrations",
+      "woredas": "Woredas"
+    },
+    "hotels": {
+      "title": "Hotels & Stays",
+      "subtitle": "Where to stay in Werabe",
+      "amenities": "Amenities",
+      "price": "Price range",
+      "location": "Location",
+      "open": "Open",
+      "planned": "Planned"
+    },
+    "news": {
+      "title": "News & Updates",
+      "readMore": "Read full story",
+      "categories": {
+        "all": "All updates",
+        "culture": "Culture & Events",
+        "tourism": "Tourism",
+        "infrastructure": "Infrastructure",
+        "announcement": "Announcements"
+      }
+    },
+    "culture": {
+      "title": "Culture & Heritage",
+      "festivals": "Festivals",
+      "cuisine": "Culinary traditions",
+      "timeline": "Heritage timeline"
+    },
+    "invest": {
+      "title": "Invest in Werabe",
+      "pillars": "Investment pillars",
+      "contact": "Contact",
+      "leadership": "Leadership"
+    }
   }
 }

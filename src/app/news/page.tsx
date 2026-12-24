@@ -1,29 +1,31 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+﻿import type { Metadata } from "next";
 import { NewsExplorer } from "@/components/news/NewsExplorer";
-import { FeaturedStory } from "@/components/news/FeaturedStory";
-import { SectionHeader } from "@/components/ui";
+import { LiveTicker } from "@/components/home/LiveTicker";
 
 export const metadata: Metadata = {
   title: "News & Updates",
-  description: "Official news, cultural milestones and tourism updates from Worabe and Silte Zone.",
+  description: "Official news, cultural milestones and tourism updates from Werabe and Silte Zone.",
   alternates: { canonical: "https://visitwerabe.vercel.app/news" },
-  openGraph: { url: "https://visitwerabe.vercel.app/news", title: "News & Updates | Visit Werabe", description: "Announcements, culture, tourism and infrastructure updates.", type: "website" },
-  twitter: { card: "summary_large_image", title: "News & Updates | Visit Werabe", description: "Follow updates from Worabe and Silte Zone." },
 };
 
 export default function NewsPage() {
   return (
     <>
-      <section className="border-b border-white/10 bg-charcoal py-16">
-        <div className="wrap">
-          <SectionHeader as="h1" eyebrow="Newsroom" title="News & updates from Silte Zone" description="Follow announcements, cultural celebrations, tourism projects and regional development." />
-          <p className="mt-4 text-xs text-white/60">
-            Editorial demo: <Link href="/admin/news" className="text-gold underline decoration-gold/40 underline-offset-4 hover:text-yellow-300">open the local publisher</Link>. Nothing is published to the live site.
+      <section className="border-b border-border bg-obsidian py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="h-px w-8 bg-gold/70" />
+            Silt&apos;e Zone Administration &bull; Official Feed
+          </p>
+          <h1 className="mt-6 max-w-4xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
+            News &amp; updates from Werabe
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/65">
+            Official announcements, tourism developments, culture, and community milestones from Werabe and the wider Silt&apos;e Zone.
           </p>
         </div>
       </section>
-      <FeaturedStory />
+      <LiveTicker />
       <NewsExplorer />
     </>
   );

@@ -1,20 +1,81 @@
 import { NextResponse } from "next/server";
+import { destinations, townAdministrations, woredas } from "@/data/destinations";
+import { hotels } from "@/data/hotels";
+import { festivals, culinaryTraditions } from "@/data/culture";
+import { calendarEvents } from "@/data/calendarEvents";
+import { travelRoutes, bestTime } from "@/data/travelLogistics";
+import { investmentPillars } from "@/data/invest";
 
-const knowledge = `You are Werabe AI, a careful travel concierge for Worabe and Silte Zone, Central Ethiopia.
-Facts: Worabe is the capital of Silte Zone, about 172 km south of Addis Ababa via Butajira.
-Key places: Worabe City Center, Silte Cultural Museum, Hare Sheitan Lake, Silte Abaya Lake, Abrano Waterfall,
-Kalid Dijo Dam, Haji Allye Mosque, Werabe St. Rufael Church, Hulbareg Highlands, Dalocha & Sankura Plains, Alicho Wuriro Ridges.
-Culture: Silte language; lineages Azernet, Berbere, Alichcho, Wuriro, Melga/Ulbareg and Silt'i/Summusilt'i; woven cotton, embroidered Kuta shawls, enset qocho and bulla hospitality; Eid al-Fitr, Eid al-Adha, Mawlid and Silte Culture Week.
-Landmarks also include Asano Stele, Abrano/Zefo Waterfall and Silte Abaya/Tufa Lake.
-Dates: show Ethiopian Calendar (E.C.) alongside Gregorian dates; religious dates depend on moon sighting.
-Advice: confirm religious dates and road conditions locally; travel with licensed guides; respect farms and places of worship.
-Never invent hotel rates or emergency numbers.`;
+const context = `
+You are Werabe AI, a helpful travel concierge for Werabe and the Silt'e Zone in Central Ethiopia Regional State.
+Be accurate, warm, and practical. Never invent hotel rates, emergency numbers, opening hours, or event dates.
+If dates depend on moon sighting or local confirmation, say so. Use Ethiopian Calendar (E.C.) alongside Gregorian when relevant.
+Keep answers concise and grounded in this context.
+
+ABOUT WERABE
+- Werabe is the capital of Silt'e Zone, Central Ethiopia Regional State.
+- About 172 km south of Addis Ababa via Alemgena–Butajira–Werabe (usually 3–4 hours by car, confirm road conditions).
+- A welcoming highland city known for Silt'e culture, faith, markets, and hospitality.
+
+DESTINATIONS
+${destinations.slice(0, 14).map((d) => `- ${d.name} (${d.category}, ${d.distance}${d.elevation ? ", " + d.elevation : ""}): ${d.summary}`).join("\n")}
+
+TOWNS
+${townAdministrations.map((t) => `- ${t.name}: ${t.summary}`).join("\n")}
+
+WOREDAS (10)
+${woredas.map((w) => `- ${w.name}: ${w.distanceFromWerabe}, ${w.elevation}`).join("\n")}
+
+HOTELS
+${hotels.map((h) => `- ${h.name} (${h.locationTag || h.location}, ${h.tier}): ${h.summary} Contact: ${h.phone}.`).join("\n")}
+
+FESTIVALS & CULTURE
+${festivals.map((f) => `- ${f.name} (${f.timing}): ${f.description}`).join("\n")}
+Food: ${culinaryTraditions.map((c) => c.name).join(", ")}.
+
+CALENDAR HIGHLIGHTS
+${calendarEvents.map((e) => `- ${e.title}: Gregorian ${e.gregorian}; E.C. ${e.ethiopian}. ${e.description}`).join("\n")}
+
+TRAVEL
+${travelRoutes.map((r) => `- ${r.name}: ${r.distance}, ${r.time}. ${r.note}`).join("\n")}
+Best time: ${bestTime.map((b) => `${b.season} — ${b.note}`).join(" ")}
+
+INVESTMENT
+${investmentPillars.map((p) => `- ${p.title}: ${p.summary}`).join("\n")}
+`;
+
+function localReply(question: string): string {
+  const q = question.toLowerCase();
+  if (q.includes("festival") || q.includes("eid") || q.includes("arefa") || q.includes("malkoza") || q.includes("holiday")) {
+    return "Major celebrations in Werabe include Eid al-Fitr, Eid al-Adha (Arefa), Mawlid, and Malkoza/Silt'e cultural celebrations. Religious dates depend on moon sighting, so confirm locally before travel. For planning, check the Calendar page for Gregorian and Ethiopian (E.C.) dates side by side.";
+  }
+  if (q.includes("addis") || q.includes("get there") || q.includes("travel") || q.includes("route") || q.includes("road")) {
+    return "From Addis Ababa, the common route is Addis Ababa → Alemgena → Butajira → Werabe (about 172 km, roughly 3–4 hours by car). Road conditions can change, so confirm before departure. You can also ask locally about the Ziway/Batu alternative route.";
+  }
+  if (q.includes("hotel") || q.includes("stay") || q.includes("sleep") || q.includes("lodge")) {
+    return "In Werabe, options include Sunrise Hotel Werabe, Riyad Hotel, Worabe Park Hotel, Burak Hotel & Restaurant, and Worabe Mehari Hotel. Sunrise Lodge Gerbeber offers a quieter stay near Werabe. Contact properties directly to confirm availability and rates. See the Hotels page for details.";
+  }
+  if (q.includes("food") || q.includes("eat") || q.includes("coffee") || q.includes("buna") || q.includes("kitfo") || q.includes("kocho")) {
+    return "Silt'e hospitality is a highlight: try Wesero/Kocho and Bulla (enset staples), Ayib (fresh cheese), Kitfo, and the Buna coffee ceremony. Meals are often shared, and guests are welcomed warmly. Visit local restaurants in Werabe and ask about traditional dishes.";
+  }
+  if (q.includes("destination") || q.includes("visit") || q.includes("see") || q.includes("place") || q.includes("attraction")) {
+    return "Top places around Werabe include Haji Aliye Mosque, the Silt'e Cultural Museum, Lake Hare Sheitan, Silt'e Abaya Lake, Abrano Waterfall, Aynage Cave, and the Gobe & Gafat Viewpoints. In town, don't miss the Werabe Saturday Market. See the Destinations page for details and travel tips.";
+  }
+  if (q.includes("invest") || q.includes("business") || q.includes("opportunity")) {
+    return "Werabe offers opportunities in agro-processing, hospitality/eco-lodges, construction & real estate, and light manufacturing/trade. Its location on the Addis–Hossana corridor and role as Silte Zone capital make it a practical base. Visit the Invest in Werabe page for pillars and contacts.";
+  }
+  if (q.includes("weather") || q.includes("best time") || q.includes("when")) {
+    return "The dry season (October–March) is generally best for walking and photography. June–September is greener, with fuller waterfalls but more rain. If traveling for Eid or other religious events, confirm dates locally and book early.";
+  }
+  return "Werabe is the welcoming capital of Silt'e Zone, about 172 km south of Addis Ababa. I can help with destinations, festivals, food, hotels, travel routes, or investment basics. What would you like to know?";
+}
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
-    const last = String(messages.at(-1)?.content ?? "").toLowerCase();
+    const last = String(messages.at(-1)?.content ?? "").trim();
+    if (!last) return NextResponse.json({ reply: "Please ask a question about Werabe or the Silt'e Zone." });
 
     const key = process.env.OPENAI_API_KEY;
     if (key) {
@@ -23,26 +84,20 @@ export async function POST(request: Request) {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({
           model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
-          messages: [{ role: "system", content: knowledge }, ...messages],
+          messages: [{ role: "system", content: context }, ...messages],
           temperature: 0.4,
+          max_tokens: 500,
         }),
       });
       if (response.ok) {
         const data = await response.json();
-        return NextResponse.json({ reply: data.choices?.[0]?.message?.content ?? "" });
+        const reply = data.choices?.[0]?.message?.content;
+        if (reply) return NextResponse.json({ reply });
       }
     }
 
-    let reply = "Worabe is the capital of Silte Zone, about 172 km south of Addis Ababa via Butajira. Ask me about destinations, culture, festivals, hotels or a sample itinerary.";
-    if (last.includes("festival") || last.includes("eid") || last.includes("mawlid")) reply = "Plan around Eid al-Fitr, Eid al-Adha, Mawlid and Silte Culture Week. Religious dates depend on moon sighting, so confirm locally and book early.";
-    else if (last.includes("hotel") || last.includes("stay")) reply = "Worabe has town hotels, lodges and guesthouses. Start with our Hotels page, then confirm rates and availability directly with each property.";
-    else if (last.includes("addis") || last.includes("route") || last.includes("get")) reply = "The main route is Addis Ababa → Alemgena → Butajira → Worabe, about 172 km and 3–4 hours by car. Check road conditions before departure.";
-    else if (last.includes("itinerary") || last.includes("day")) reply = "Try: Day 1 — Worabe city center, Silte Cultural Museum and Haji Allye Mosque. Day 2 — Hulbareg highlands or Hare Sheitan Lake with a local guide. Add a festival day if your dates align.";
-    else if (last.includes("culture") || last.includes("attire")) reply = "Silte culture includes the Silte language, woven cotton and embroidered Kuta shawls, communal coffee, Eid gatherings and highland hospitality with enset qocho and bulla. Try the Silte Style AI preview on this site.";
-    else if (last.includes("calendar") || last.includes("date") || last.includes("e.c.")) reply = "Our calendar shows Ethiopian Calendar (E.C.) and Gregorian dates together. Religious dates such as Eid and Mawlid depend on moon sighting, so confirm locally before travelling.";
-    else if (last.includes("lineage") || last.includes("asano") || last.includes("tufa") || last.includes("zefo")) reply = "Ask locally about Silt'e lineages such as Azernet, Berbere, Alichcho, Wuriro, Melga/Ulbareg and Silt'i/Summusilt'i. Asano Stele, Silte Abaya/Tufa Lake and Abrano/Zefo Waterfall are best visited with a local guide who can share accurate community histories.";
-    return NextResponse.json({ reply });
+    return NextResponse.json({ reply: localReply(last) });
   } catch {
-    return NextResponse.json({ reply: "I could not answer that just now. Please try again." }, { status: 200 });
+    return NextResponse.json({ reply: "I couldn't answer that just now. Please try again." }, { status: 200 });
   }
 }

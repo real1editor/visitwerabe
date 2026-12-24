@@ -1,4 +1,4 @@
-export type DestinationCategory = "urban" | "highlands" | "wetlands" | "heritage";
+export type DestinationCategory = "urban" | "highlands" | "wetlands" | "heritage" | "nature" | "infrastructure" | "market";
 
 export interface Destination {
   slug: string;
@@ -16,12 +16,28 @@ export interface Destination {
   gallery: string[];
   mapQuery: string;
   featured?: boolean;
+  /** Werabe | Tora | Kibet | Alem Gebeya | Dalocha | Silte Zone */
+  locality?: string;
+  /** town | woreda | landmark */
+  kind?: "town" | "woreda" | "landmark";
+}
+
+export interface TownAdmin {
+  slug: string;
+  name: string;
+  nameAm: string;
+  role: "Town Administration" | "Woreda";
+  summary: string;
+  distanceFromWerabe: string;
+  elevation: string;
+  highlights: string[];
+  image: string;
 }
 
 export interface Hotel {
   slug: string;
   name: string;
-  tier: "Premium" | "Comfort" | "Guesthouse";
+  tier: "Premium" | "Comfort" | "Guesthouse" | "Resort (Planned)";
   location: string;
   summary: string;
   amenities: string[];
@@ -29,17 +45,24 @@ export interface Hotel {
   phone: string;
   email?: string;
   image: string;
+  /** e.g. "Werabe", "Gerbeber" */
+  locationTag?: string;
+  status?: "open" | "planned";
 }
+
+export type NewsCategory = "culture" | "tourism" | "infrastructure" | "announcement";
 
 export interface NewsPost {
   slug: string;
   date: string;
   ethiopianDate: string;
-  category: "culture" | "tourism" | "infrastructure" | "announcement";
+  category: NewsCategory;
   title: string;
   excerpt: string;
   body: string[];
   image: string;
+  /** multiple images for galleries/cards */
+  images?: string[];
   author: string;
   featured?: boolean;
   video?: boolean;
@@ -56,9 +79,10 @@ export interface CultureTopic {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "culture" | "landscape" | "city" | "people";
+  category: "culture" | "landscape" | "city" | "people" | "food";
   image: string;
   caption: string;
+  location?: string;
 }
 
 export interface CalendarEvent {
@@ -75,6 +99,29 @@ export interface AttirePreset {
   id: string;
   name: string;
   gender: "women" | "men";
+  description: string;
+  image: string;
+}
+
+export interface InvestmentPillar {
+  id: string;
+  title: string;
+  summary: string;
+  opportunities: string[];
+  icon: "agro" | "hospitality" | "construction" | "manufacturing";
+}
+
+export interface LeadershipQuote {
+  name: string;
+  role: string;
+  quote: string;
+  image?: string;
+}
+
+export interface CulinaryTradition {
+  id: string;
+  name: string;
+  localName?: string;
   description: string;
   image: string;
 }

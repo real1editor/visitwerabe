@@ -8,20 +8,26 @@ const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
   toggle: () => {},
 });
 
+function applyTheme(next: Theme) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", next === "dark");
+  root.classList.toggle("light", next === "light");
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("werabe-theme") as Theme | null;
-    const initial = saved ?? "dark";
+    const initial = saved === "light" ? "light" : "dark";
     setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
+    applyTheme(initial);
   }, []);
 
   function toggle() {
     setTheme((current) => {
       const next = current === "dark" ? "light" : "dark";
-      document.documentElement.classList.toggle("dark", next === "dark");
+      applyTheme(next);
       window.localStorage.setItem("werabe-theme", next);
       return next;
     });

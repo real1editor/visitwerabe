@@ -1,16 +1,15 @@
-import Link from "next/link";
-import { HeroSection } from "@/components/home/HeroSection";
-import { QuickCards } from "@/components/home/QuickCards";
+﻿import { HeroSection } from "@/components/home/HeroSection";
 import { LiveTicker } from "@/components/home/LiveTicker";
 import { NewsHub } from "@/components/home/NewsHub";
+import { StayConnectedBanner } from "@/components/home/StayConnectedBanner";
+import { LaunchSpotlight } from "@/components/home/LaunchSpotlight";
 import { PhotoFilmstrip } from "@/components/home/PhotoFilmstrip";
-import { BentoDestinations } from "@/components/home/BentoDestinations";
 import { FestivalSpotlight } from "@/components/home/FestivalSpotlight";
-import { DigitalExhibition } from "@/components/home/DigitalExhibition";
-import { HeritageAccordion } from "@/components/home/HeritageAccordion";
-import { TryOnPreview } from "@/components/home/TryOnPreview";
-import { SectionHeader } from "@/components/ui";
-import { NewsletterForm } from "@/components/NewsletterForm";
+import { VideoShowcase } from "@/components/home/VideoShowcase";
+import { BentoDestinations } from "@/components/home/BentoDestinations";
+import { HeritageMosaic } from "@/components/home/HeritageMosaic";
+import { HospitalityShowcase } from "@/components/home/HospitalityShowcase";
+import { PreFooterCTA } from "@/components/home/PreFooterCTA";
 
 const site = "https://visitwerabe.vercel.app";
 
@@ -23,18 +22,18 @@ const homeJsonLd = {
       url: site,
       name: "Visit Werabe",
       description: "Tourism, culture, destinations, hotels, news and travel planning for Worabe and Silte Zone, Central Ethiopia.",
-      inLanguage: ["en", "am", "stv", "ar", "fr"],
+      inLanguage: ["en", "am", "stv", "ar", "om"],
     },
     {
       "@type": "TouristDestination",
       "@id": `${site}/#destination`,
-      name: "Worabe and Silte Zone",
+      name: "Werabe and Silte Zone",
       description: "Highland landscapes, living Silte heritage, festivals, hotels and hospitality in Central Ethiopia Regional State.",
       url: site,
       image: `${site}/images/worabe-skyline.svg`,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Worabe",
+        addressLocality: "Werabe",
         addressRegion: "Silte Zone, Central Ethiopia Regional State",
         addressCountry: "ET",
       },
@@ -46,39 +45,42 @@ const homeJsonLd = {
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+      {/* 1. Full-Bleed Rotating Hero */}
       <HeroSection />
-      <QuickCards />
-      <div className="mt-16" />
+
+      {/* 2. Live Updates Ticker */}
       <LiveTicker />
+
+      {/* 3. Split News & Announcements Hub */}
       <NewsHub />
+
+      {/* 4. Stay Connected Email Banner */}
+      <StayConnectedBanner />
+
+      {/* 5. Launch Milestone Spotlight */}
+      <LaunchSpotlight />
+
+      {/* 6. Horizontal Photo Filmstrip */}
       <PhotoFilmstrip />
-      <BentoDestinations />
+
+      {/* 7. Centered Festival & Cultural Heritage Spotlight */}
       <FestivalSpotlight />
-      <DigitalExhibition />
-      <section className="wrap py-20">
-        <SectionHeader eyebrow="Heritage" title="Silte heritage & historical leaders" description="Trade routes, faith, craft and community memory across the zone." />
-        <HeritageAccordion />
-      </section>
-      <TryOnPreview />
-      <section className="bg-charcoal py-16 text-white">
-        <div className="wrap grid gap-8 rounded-3xl border border-white/10 bg-white/5 p-6 md:grid-cols-2 md:p-10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-gold">Practical arrival</p>
-            <h2 className="mt-3 text-3xl font-semibold">Worabe is closer than you think.</h2>
-            <p className="mt-3 text-sm leading-7 text-white/70">About 172 km south of Addis Ababa via Butajira, Worabe is a natural stop between the central plateau and southern Ethiopia.</p>
-            <Link href="/plan" className="mt-5 inline-flex rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian">Plan your route →</Link>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold">Get festival alerts by email</h3>
-            <p className="mt-2 text-sm text-white/60">No account needed. We only send occasional Werabe news and event reminders.</p>
-            <div className="mt-4"><NewsletterForm /></div>
-          </div>
-        </div>
-      </section>
+
+      {/* 8. Embedded Video Showcase */}
+      <VideoShowcase />
+
+      {/* 9. Asymmetric Destinations Grid */}
+      <BentoDestinations />
+
+      {/* 10. 3-Column Heritage Mosaic */}
+      <HeritageMosaic />
+
+      {/* 11. Split Hospitality Showcase */}
+      <HospitalityShowcase />
+
+      {/* 12. Pre-Footer CTA Banner */}
+      <PreFooterCTA />
     </>
   );
 }

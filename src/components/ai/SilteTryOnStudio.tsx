@@ -1,23 +1,50 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Download, Upload } from "lucide-react";
+import Image from "next/image";
+import { useMemo, useRef, useState } from "react";
+import { Download, ImagePlus, Loader2, Sparkles } from "lucide-react";
 import { attirePresets } from "@/data/attirePresets";
 
+type Filter = "all" | "women" | "men";
+
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All styles" },
+  { id: "women", label: "Female" },
+  { id: "men", label: "Male" },
+];
+
 export function SilteTryOnStudio() {
+  const [filter, setFilter] = useState<Filter>("all");
   const [garmentId, setGarmentId] = useState(attirePresets[0].id);
-  const [gender, setGender] = useState<"all" | "women" | "men">("all");
   const [preview, setPreview] = useState("");
   const [result, setResult] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
+  const visible = useMemo(() => attirePresets.filter((p) => filter === "all" || p.gender === filter), [filter]);
+  const selected = attirePresets.find((p) => p.id === garmentId) ?? attirePresets[0];
+
+  function onFile(file?: File | null) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setMessage("Please choose an image file.");
+      return;
+    }
+    setPreview(URL.createObjectURL(file));
+    setResult("");
+    setMessage("");
+  }
+
+  async function submit() {
     const file = fileRef.current?.files?.[0];
-    if (!file) return setMessage("Choose a photo first.");
+    if (!file) {
+      setMessage("Choose a photo first.");
+      return;
+    }
     setBusy(true);
+    setMessage("");
     const form = new FormData();
     form.append("image", file);
     form.append("garmentId", garmentId);
@@ -26,43 +53,157 @@ export function SilteTryOnStudio() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Try-on failed.");
       setResult(data.imageUrl);
-      setMessage(data.note ?? "Generated preview ready.");
+      setMessage(data.note ?? "Preview ready.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Please try again.");
+      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-5 text-obsidian">
-      <h2 className="text-lg font-semibold">Silte Style AI — virtual attire studio</h2>
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter garments">
-        {(["all", "women", "men"] as const).map((value) => (
-          <button key={value} type="button" onClick={() => setGender(value)} aria-pressed={gender === value} className={`rounded-full border px-3 py-1 text-xs font-semibold capitalize ${gender === value ? "border-obsidian bg-obsidian text-white" : "border-slate-300"}`}>{value}</button>
-        ))}
+    <div className="space-y-8">
+      <div className="flex flex-wrap gap-3">
+        {filters.map((f) => {
+          const active = filter === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setFilter(f.id)}
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${active ? "bg-[#EAB308] text-[#0B0B0A]" : "border border-[#3a3835] text-white/75 hover:border-[#EAB308]/50 hover:text-white"}`}
+            >
+              {f.label}
+            </button>
+          );
+        })}
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        {attirePresets.filter((item) => gender === "all" || item.gender === gender).map((item) => (
-          <button type="button" key={item.id} onClick={() => setGarmentId(item.id)} aria-pressed={garmentId === item.id} className={`rounded-xl border p-2 text-start text-[10px] ${garmentId === item.id ? "border-gold bg-amber-50" : "border-slate-200"}`}>
-            {item.name}
-          </button>
-        ))}
-      </div>
-      <label htmlFor="tryon-photo" className="mt-4 block rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs font-semibold">Choose image / drop a clear front-facing photo</label>
-      <input id="tryon-photo" ref={fileRef} type="file" accept="image/*" aria-label="Upload a photo for virtual try-on" className="mt-1 block w-full text-xs" onChange={(event) => { const file = event.target.files?.[0]; if (file) setPreview(URL.createObjectURL(file)); }} />
-      {preview ? <img src={preview} alt="Your upload" className="mt-3 h-48 w-full rounded-xl object-cover" /> : null}
-      <button type="submit" disabled={busy} className="mt-3 inline-flex items-center gap-2 rounded-full bg-obsidian px-4 py-2 text-sm text-white">
-        <Upload className="h-4 w-4" /> {busy ? "Generating…" : "Generate cultural look"}
-      </button>
-      {message ? <p role="status" aria-live="polite" className="mt-2 text-xs text-slate-600">{message}</p> : null}
-      {result ? (
-        <div className="mt-4">
-          <img src={result} alt="Generated preview" className="h-56 w-full rounded-xl object-cover" />
-          <a href={result} download="werabe-tryon.png" className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-obsidian"><Download className="h-3 w-3" /> Download</a>
+
+      <div className="-mx-4 overflow-x-auto px-4 pb-2 no-scrollbar">
+        <div className="flex gap-4" style={{ minWidth: "max-content" }}>
+          {visible.map((item) => {
+            const active = item.id === garmentId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setGarmentId(item.id)}
+                className={`group w-[220px] shrink-0 overflow-hidden rounded-[24px] border text-left transition sm:w-[260px] ${active ? "border-[#EAB308] bg-[#1C1A18] shadow-[0_0_0_1px_#EAB308]" : "border-[#2a2826] bg-[#161513] hover:border-white/20"}`}
+                aria-pressed={active}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#111110]">
+                  <Image src={item.image} alt={item.name} fill sizes="260px" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="absolute left-3 top-3">
+                    <span className="rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">
+                      {item.gender === "women" ? "Female" : "Male"}
+                    </span>
+                  </div>
+                  {active && (
+                    <div className="absolute right-3 top-3 rounded-full bg-[#EAB308] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B0B0A]">
+                      Selected
+                    </div>
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="font-display text-lg font-semibold leading-snug text-white">{item.name}</p>
+                  <p className="mt-2 line-clamp-2 text-xs leading-6 text-white/55">{item.description}</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
-      ) : null}
-      <p className="mt-3 text-[10px] text-slate-400">Demo mode. Uploaded photos are not stored.</p>
-    </form>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-[28px] border border-[#262420] bg-[#161513] p-6 sm:p-7">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EAB308]">Your photo</p>
+          <h3 className="mt-3 font-display text-2xl font-semibold text-white">Upload a clear portrait</h3>
+          <p className="mt-2 text-sm leading-7 text-white/58">Use a front-facing photo with good lighting. Your image is used for this demo preview only.</p>
+
+          <label
+            htmlFor="tryon-photo"
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); onFile(e.dataTransfer.files?.[0]); }}
+            className={`mt-6 flex min-h-[340px] cursor-pointer flex-col items-center justify-center rounded-[24px] border border-dashed px-6 py-10 text-center transition ${dragOver ? "border-[#EAB308] bg-[#EAB308]/5" : "border-[#3a3835] bg-[#111110] hover:border-[#EAB308]/40"}`}
+          >
+            {preview ? (
+              <div className="relative h-[300px] w-full overflow-hidden rounded-2xl">
+                <Image src={preview} alt="Your uploaded photo" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" unoptimized />
+              </div>
+            ) : (
+              <>
+                <div className="grid h-14 w-14 place-items-center rounded-full border border-[#3a3835] bg-[#1a1918] text-[#EAB308]">
+                  <ImagePlus className="h-6 w-6" />
+                </div>
+                <p className="mt-5 font-display text-2xl font-semibold text-white">Drag &amp; drop your photo</p>
+                <p className="mt-2 max-w-sm text-sm leading-7 text-white/55">Or choose an image from your device. JPG or PNG works best.</p>
+                <span className="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white">Choose image</span>
+              </>
+            )}
+          </label>
+          <input
+            id="tryon-photo"
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => onFile(e.target.files?.[0])}
+          />
+          {preview && (
+            <button type="button" onClick={() => fileRef.current?.click()} className="mt-4 text-sm font-medium text-[#EAB308] underline decoration-[#EAB308]/40 underline-offset-4">
+              Choose a different image
+            </button>
+          )}
+        </div>
+
+        <div className="rounded-[28px] border border-[#262420] bg-[#161513] p-6 sm:p-7">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EAB308]">Selected garment</p>
+          <div className="mt-5 flex gap-4 rounded-[22px] border border-[#2a2826] bg-[#111110] p-4">
+            <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl">
+              <Image src={selected.image} alt={selected.name} fill sizes="96px" className="object-cover" />
+            </div>
+            <div>
+              <p className="font-display text-xl font-semibold text-white">{selected.name}</p>
+              <p className="mt-2 text-sm leading-7 text-white/60">{selected.description}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-[22px] border border-[#2a2826] bg-[#111110] p-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">Preview result</p>
+            <div className="relative mt-4 min-h-[240px] overflow-hidden rounded-2xl bg-[#0B0B0A]">
+              {result ? (
+                <Image src={result} alt="Try-on preview result" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" unoptimized />
+              ) : (
+                <div className="flex min-h-[240px] flex-col items-center justify-center px-6 text-center">
+                  <Sparkles className="h-8 w-8 text-[#EAB308]/50" />
+                  <p className="mt-4 text-sm leading-7 text-white/45">Your generated preview will appear here.</p>
+                </div>
+              )}
+            </div>
+            {result && (
+              <a href={result} download="werabe-silte-tryon.png" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#EAB308] hover:text-[#f3d06a]">
+                <Download className="h-4 w-4" /> Download preview
+              </a>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={submit}
+            disabled={busy}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#c81f1f] disabled:opacity-60"
+          >
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+            {busy ? "Generating..." : "Generate"}
+          </button>
+
+          <p aria-live="polite" className={`mt-4 text-sm leading-7 ${message ? "text-white/65" : "text-white/35"}`}>
+            {message || "Demo mode. If an AI try-on provider is configured, it will be used automatically; otherwise you’ll get a graceful local preview."}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

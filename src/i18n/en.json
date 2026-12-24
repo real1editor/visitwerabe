@@ -7,7 +7,7 @@
     "culture": "Culture",
     "gallery": "Gallery",
     "ai": "Werabe AI",
-    "invest": "Invest",
+    "invest": "Invest in Werabe",
     "calendar": "Calendar",
     "plan": "Plan",
     "contact": "Contact"
@@ -27,7 +27,9 @@
     "next": "Next",
     "page": "Page",
     "send": "Send",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "quickGuide": "Quick guide",
+    "quickGuideBody": "Use this site to explore Werabe's destinations, culture, hotels, events, and investment opportunities. Switch language anytime from the globe menu."
   },
   "home": {
     "heroEyebrow": "Heart of Silte Zone • Central Ethiopia",
@@ -75,7 +77,17 @@
     "explore": "Explore",
     "plan": "Plan",
     "festivalAlerts": "Festival alerts",
-    "intro": "Discover Worabe and the Silte Zone: culture, highlands, hospitality and opportunity."
+    "intro": "Discover Worabe and the Silte Zone: culture, highlands, hospitality and opportunity.",
+    "planVisit": "Plan Your Visit",
+    "gettingToWerabe": "Getting to Werabe",
+    "whenToVisit": "When to visit",
+    "whereToStay": "Where to stay",
+    "summary": "Werabe is the highland heart of the Silte Zone in Central Ethiopia, a welcoming city of culture, learning, and everyday hospitality. From here, discover the people, places, and stories that make the region unforgettable.",
+    "newsletterTitle": "Get Werabe news & updates by email",
+    "newsletterNote": "Stories, events, and travel updates from Werabe. No spam.",
+    "bottomLeft": "Visit Werabe, Werabe, Central Ethiopia Regional State",
+    "copyright": "© 2019 E.C. / 2026 Visit Werabe",
+    "engineeredBy": "Engineered by"
   },
   "map": {
     "title": "Silte Zone map",
@@ -99,5 +111,50 @@
     "all": "All",
     "women": "Female",
     "men": "Male"
+  },
+  "data": {
+    "destinations": {
+      "title": "Destinations",
+      "subtitle": "Explore Silte Zone",
+      "all": "All places",
+      "distance": "Distance",
+      "elevation": "Elevation",
+      "bestTime": "Best time",
+      "highlights": "Highlights",
+      "towns": "Town administrations",
+      "woredas": "Woredas"
+    },
+    "hotels": {
+      "title": "Hotels & Stays",
+      "subtitle": "Where to stay in Werabe",
+      "amenities": "Amenities",
+      "price": "Price range",
+      "location": "Location",
+      "open": "Open",
+      "planned": "Planned"
+    },
+    "news": {
+      "title": "News & Updates",
+      "readMore": "Read full story",
+      "categories": {
+        "all": "All updates",
+        "culture": "Culture & Events",
+        "tourism": "Tourism",
+        "infrastructure": "Infrastructure",
+        "announcement": "Announcements"
+      }
+    },
+    "culture": {
+      "title": "Culture & Heritage",
+      "festivals": "Festivals",
+      "cuisine": "Culinary traditions",
+      "timeline": "Heritage timeline"
+    },
+    "invest": {
+      "title": "Invest in Werabe",
+      "pillars": "Investment pillars",
+      "contact": "Contact",
+      "leadership": "Leadership"
+    }
   }
 }

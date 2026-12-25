@@ -1,4 +1,4 @@
-import { destinations as newDestinations } from "./destinations-data";
+﻿import { destinations as newDestinations } from "./destinations-data";
 import { destinationsOne } from "./destinations-1";
 import { destinationsTwo } from "./destinations-2";
 import { destinationsThree } from "./destinations-3";

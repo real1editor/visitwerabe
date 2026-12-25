@@ -1,4 +1,4 @@
-import type { Destination, TownAdmin } from "./types";
+﻿import type { Destination, TownAdmin } from "./types";
 
 const img = {
   city: "/images/worabe-city.svg",

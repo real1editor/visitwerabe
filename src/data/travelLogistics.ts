@@ -1,12 +1,12 @@
 export const travelRoutes = [
   {
-    name: "Route 1 — Addis Ababa → Butajira → Kibet → Werabe",
+    name: "Route 1 — Addis Ababa → Alemgena → Butajira → Worabe",
     distance: "~172 km",
     time: "3–4 hours by car",
-    note: "The main 172 km highland corridor via Butajira and Kibet into Werabe; check road conditions before departure.",
+    note: "The most direct highland route; check road conditions before departure.",
   },
   {
-    name: "Route 2 — Addis Ababa → Ziway/Batu → Werabe",
+    name: "Route 2 — Addis Ababa → Ziway/Batu → Worabe",
     distance: "Longer, Rift Valley option",
     time: "4–5 hours by car",
     note: "A scenic alternative via the Rift Valley; confirm current road status.",
@@ -14,7 +14,7 @@ export const travelRoutes = [
 ];
 
 export const emergencyContacts = [
-  { name: "Werabe Comprehensive Specialized Hospital", phone: "Confirm locally", note: "Emergency and referral hospital" },
+  { name: "Worabe Comprehensive Specialized Hospital", phone: "Confirm locally", note: "Emergency and referral hospital" },
   { name: "Silte Zone Tourism Bureau", phone: "Confirm locally", note: "Guides, permits and visitor support" },
   { name: "Traffic & Community Police", phone: "991 / 907", note: "Emergency police numbers" },
   { name: "Red Cross / Ambulance", phone: "907", note: "Emergency medical response" },

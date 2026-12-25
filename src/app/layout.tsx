@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var l=localStorage.getItem("werabe-lang");document.documentElement.lang=l||"en";document.documentElement.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();`,
+            __html: `(function(){try{var l=localStorage.getItem("werabe-lang");if(l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}else if(l){document.documentElement.lang=l;document.documentElement.dir="ltr";}}catch(e){}})();`,
           }}
         />
       </head>

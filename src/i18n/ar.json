@@ -114,47 +114,47 @@
   },
   "data": {
     "destinations": {
-      "title": "الوجهات",
-      "subtitle": "استكشف منطقة سيلتي",
-      "all": "كل الأماكن",
-      "distance": "المسافة",
-      "elevation": "الارتفاع",
-      "bestTime": "أفضل وقت",
-      "highlights": "أبرز المعالم",
-      "towns": "إدارات البلدات",
-      "woredas": "المناطق (Woredas)"
+      "title": "Destinations",
+      "subtitle": "Explore Silte Zone",
+      "all": "All places",
+      "distance": "Distance",
+      "elevation": "Elevation",
+      "bestTime": "Best time",
+      "highlights": "Highlights",
+      "towns": "Town administrations",
+      "woredas": "Woredas"
     },
     "hotels": {
-      "title": "الفنادق والإقامة",
-      "subtitle": "أين تقيم في ورابي",
-      "amenities": "المرافق",
-      "price": "نطاق السعر",
-      "location": "الموقع",
-      "open": "مفتوح",
-      "planned": "قيد التطوير"
+      "title": "Hotels & Stays",
+      "subtitle": "Where to stay in Werabe",
+      "amenities": "Amenities",
+      "price": "Price range",
+      "location": "Location",
+      "open": "Open",
+      "planned": "Planned"
     },
     "news": {
-      "title": "الأخبار والتحديثات",
-      "readMore": "اقرأ الخبر كاملاً",
+      "title": "News & Updates",
+      "readMore": "Read full story",
       "categories": {
-        "all": "كل التحديثات",
-        "culture": "الثقافة والفعاليات",
-        "tourism": "السياحة",
-        "infrastructure": "البنية التحتية",
-        "announcement": "الإعلانات"
+        "all": "All updates",
+        "culture": "Culture & Events",
+        "tourism": "Tourism",
+        "infrastructure": "Infrastructure",
+        "announcement": "Announcements"
       }
     },
     "culture": {
-      "title": "الثقافة والتراث",
-      "festivals": "المهرجانات",
-      "cuisine": "التقاليد الطهوية",
-      "timeline": "الخط الزمني للتراث"
+      "title": "Culture & Heritage",
+      "festivals": "Festivals",
+      "cuisine": "Culinary traditions",
+      "timeline": "Heritage timeline"
     },
     "invest": {
-      "title": "استثمر في ورابي",
-      "pillars": "ركائز الاستثمار",
-      "contact": "اتصل بنا",
-      "leadership": "القيادة"
+      "title": "Invest in Werabe",
+      "pillars": "Investment pillars",
+      "contact": "Contact",
+      "leadership": "Leadership"
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { NewsExplorer } from "@/components/news/NewsExplorer";
 import { LiveTicker } from "@/components/home/LiveTicker";
 

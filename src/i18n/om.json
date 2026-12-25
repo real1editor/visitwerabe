@@ -1,0 +1,160 @@
+{
+  "nav": {
+    "home": "Mana",
+    "news": "Odeeffannoo",
+    "destinations": "Iddoowwan Daawwattuu",
+    "hotels": "Hoteelota",
+    "culture": "Aadaa",
+    "gallery": "Suuraa",
+    "ai": "Werabe AI",
+    "invest": "Maallaqa Itti Baxuu",
+    "calendar": "Kalendar",
+    "plan": "Karaa Qophii",
+    "contact": "Nu Quunnamaa"
+  },
+  "common": {
+    "exploreDestinations": "Iddoowwan Daawwatuu",
+    "discoverCulture": "Aadaa Silte Barbaaduu",
+    "language": "Afaan",
+    "toggleTheme": "Bifa Jijjiiruu",
+    "menu": "Menuu",
+    "close": "Cufuu",
+    "installApp": "Appii Fe'uu",
+    "skipToContent": "Gara Boddootti Darbuu",
+    "gregorian": "Gregorian",
+    "ec": "Itoophiyaa",
+    "previous": "Duraan",
+    "next": "Iti Aanu",
+    "page": "Fuula",
+    "send": "Erguu",
+    "tryAgain": "Ammallee Yaalii Gochuu",
+    "quickGuide": "Qajeelfama Saffisaa",
+    "quickGuideBody": "Iddoowwan, aadaa, hoteelota, ayyaanota fi carraa maallaqa itti ba'uu Werabe fi Naannoo Silte argachuuf saayitii kana fayyadamaa. Afaan kallattiin fuula naannoo Globe irraa jijjiiruu dandeessu."
+  },
+  "home": {
+    "heroEyebrow": "Onna Aadaa Itoophiyaa Teessoo Keessa",
+    "heroTitle": "Werabe Baga Nagaan Dhuftan!",
+    "heroDescription": "Hospitality gaaraa, aadaa Silte kan jiraatu fi karaa Addis Ababa fi Itoophiyaa kibbaa gidduu jiru."
+  },
+  "quick": {
+    "destinations": "Iddoowwan Daawwatuu",
+    "destinationsNote": "Haroo, gaarreen fi aadaa",
+    "culture": "Aadaa Barbaaduu",
+    "cultureNote": "Aadaa Silte kan jiraatu",
+    "hotels": "Iddoo Hiree Barbaaduu",
+    "hotelsNote": "Hoteelota fi guesthouseota",
+    "plan": "Daawwannaa Qophii",
+    "planNote": "Karaa fi waan barbaachisuu"
+  },
+  "ticker": {
+    "liveUpdates": "Odeeffannoo Yerootti"
+  },
+  "news": {
+    "featuredStory": "Odeeffannoo Adda Duree",
+    "readFull": "Odeeffannoo Guutuu Dubbisu",
+    "latest": "Haalli Ammayyaa",
+    "search": "Odeeffannoo Barbaaduu",
+    "noResults": "Odeeffannoon barbaattu hin argamne.",
+    "allUpdates": "Haalli Hunda",
+    "cultureEvents": "Aadaa fi Ayyaanota",
+    "tourism": "Turizimii",
+    "infrastructure": "Buu\"ura Nageenyaa",
+    "announcements": "Beeksisoota"
+  },
+  "calendar": {
+    "all": "Hunda",
+    "religious": "Amantaa",
+    "cultural": "Aadaa",
+    "municipal": "Magaalaa"
+  },
+  "newsletter": {
+    "placeholder": "Teessoo Imeelii Kee",
+    "subscribe": "Bittaa'uu",
+    "festivalAlerts": "Beeksisa Ayyaanaa",
+    "note": "Spam hin ergu. Kallattii ayyaanaa naannoo keessatti mirkaneessi."
+  },
+  "footer": {
+    "explore": "Barbaadu",
+    "plan": "Qophii",
+    "festivalAlerts": "Beeksisa Ayyaanaa",
+    "intro": "Werabe fi Naannoo Silte: aadaa, gaarreen, hospitality fi carraa argadhu.",
+    "planVisit": "Daawwannaa Kee Qophi'i",
+    "gettingToWerabe": "Werabe Akkamitti Ga'uu",
+    "whenToVisit": "Yeroo Daawwu",
+    "whereToStay": "Eessatti Hireeffattu",
+    "summary": "Werabe onna gaaraa Naannoo Silte Itoophiyaa Teessoo Keessa jiru, magaala aadaa, barnootaa fi hospitality guyyaa guyyaatiin beekamtu. Iddoo, namootaa fi seenaa naannoo kanaa argadhu.",
+    "newsletterTitle": "Odeeffannoo Werabe Imeliin Argadhu",
+    "newsletterNote": "Seenaa, ayyaanota fi odeeffannoo imallaa Werabe. Spam hin ta'u.",
+    "bottomLeft": "Visit Werabe, Werabe, Naannoo Bulchiinsa Itoophiyaa Teessoo",
+    "copyright": "© 2019 E.C. / 2026 Visit Werabe",
+    "engineeredBy": "Kan hojjete"
+  },
+  "map": {
+    "title": "Kaartaa Naannoo Silte",
+    "note": "Woredaa, magaalota fi iddoowwan; karaa naannoo mirkaneessi."
+  },
+  "video": {
+    "title": "Viidiyoo fi Seenaa Suuraa",
+    "watch": "Bifaa fi aadaa ilaali"
+  },
+  "culinary": {
+    "title": "Aadaa Nyataa fi Hospitality Silte",
+    "note": "Qocho, Bulla, Atekana, bunaa fi saanduqa walitti qabaa."
+  },
+  "invest": {
+    "context": "Buu\"ura Porootokoolii fi Bulchiinsa",
+    "sources": "Madda Wabii"
+  },
+  "studio": {
+    "choose": "Suuraa Filuu",
+    "filter": "Uffisa Filuu",
+    "all": "Hunda",
+    "women": "Dubbartuu",
+    "men": "Dubbartuu Dhiira"
+  },
+  "data": {
+    "destinations": {
+      "title": "Iddoowwan Daawwattuu",
+      "subtitle": "Naannoo Silte Barbaadu",
+      "all": "Iddoowwan Hunda",
+      "distance": "Fageenya",
+      "elevation": "Olka'iinsa",
+      "bestTime": "Yeroo Gaariin",
+      "highlights": "Waan Adda",
+      "towns": "Bulchiinsa Magaalotaa",
+      "woredas": "Woredaawwan"
+    },
+    "hotels": {
+      "title": "Hoteelota fi Hiree",
+      "subtitle": "Werabetti Eessatti Hireeffattu",
+      "amenities": "Tajaajiloota",
+      "price": "Gatii",
+      "location": "Iddoo",
+      "open": "Bantii",
+      "planned": "Qophii Keessa"
+    },
+    "news": {
+      "title": "Odeeffannoo fi Haaromsa",
+      "readMore": "Odeeffannoo Guutuu Dubbisu",
+      "categories": {
+        "all": "Haalli Hunda",
+        "culture": "Aadaa fi Ayyaanota",
+        "tourism": "Turizimii",
+        "infrastructure": "Buu\"ura Nageenyaa",
+        "announcement": "Beeksisoota"
+      }
+    },
+    "culture": {
+      "title": "Aadaa fi Seenaa",
+      "festivals": "Ayyaanota",
+      "cuisine": "Aadaa Nyataa",
+      "timeline": "Sarpora Seenaa"
+    },
+    "invest": {
+      "title": "Werabetti Maallaqa Itti Baxuu",
+      "pillars": "Sectoroota Maallaqaa",
+      "contact": "Nu Quunnamaa",
+      "leadership": "Hogganaa"
+    }
+  }
+}

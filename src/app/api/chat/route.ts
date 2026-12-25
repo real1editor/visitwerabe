@@ -70,6 +70,40 @@ function localReply(question: string): string {
   return "Werabe is the welcoming capital of Silt'e Zone, about 172 km south of Addis Ababa. I can help with destinations, festivals, food, hotels, travel routes, or investment basics. What would you like to know?";
 }
 
+async function askProvider(provider: string, key: string, messages: { role: string; content: string }[]): Promise<string | null> {
+  if (provider === "openai") {
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model: process.env.OPENAI_MODEL ?? "gpt-4o-mini", messages: [{ role: "system", content: context }, ...messages], temperature: 0.4, max_tokens: 500 }),
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.choices?.[0]?.message?.content ?? null;
+  }
+  if (provider === "openrouter") {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "HTTP-Referer": "https://visitwerabe.vercel.app", "X-Title": "Visit Werabe" },
+      body: JSON.stringify({ model: process.env.OPENROUTER_MODEL ?? "openai/gpt-4o-mini", messages: [{ role: "system", content: context }, ...messages], temperature: 0.4, max_tokens: 500 }),
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.choices?.[0]?.message?.content ?? null;
+  }
+  if (provider === "gemini") {
+    const contents = [{ role: "user", parts: [{ text: context + "\n\nConversation:\n" + messages.map((m) => `${m.role}: ${m.content}`).join("\n") + "\n\nReply to the latest user message as Werabe AI." }] }];
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL ?? "gemini-2.0-flash"}:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents, generationConfig: { temperature: 0.4, maxOutputTokens: 600 } }),
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? null;
+  }
+  return null;
+}
 export async function POST(request: Request) {
   try {
     const body = await request.json();

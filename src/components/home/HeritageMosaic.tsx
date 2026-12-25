@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 
 const left = [
   { src: "/images/enset-hospitality.svg", alt: "Silt'e food and coffee" , tall: false},

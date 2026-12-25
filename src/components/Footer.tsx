@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -10,7 +10,7 @@ const exploreLinks = [
   ["/hotels", "hotels"],
   ["/culture", "culture"],
   ["/gallery", "gallery"],
-  ["/ai", "ai"],
+  ["/werabe-ai", "ai"],
 ] as const;
 
 const planLinks = [

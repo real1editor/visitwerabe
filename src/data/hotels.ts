@@ -1,4 +1,4 @@
-﻿import type { Hotel } from "./types";
+import type { Hotel } from "./types";
 
 const img = {
   hotel: "/images/worabe-skyline.svg",

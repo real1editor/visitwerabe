@@ -18,6 +18,7 @@ export function SilteTryOnStudio() {
   const [garmentId, setGarmentId] = useState(attirePresets[0].id);
   const [preview, setPreview] = useState("");
   const [result, setResult] = useState("");
+  const [mode, setMode] = useState<"local-preview" | "ai">("local-preview");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [dragOver, setDragOver] = useState(false);
@@ -53,6 +54,7 @@ export function SilteTryOnStudio() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Try-on failed.");
       setResult(data.imageUrl);
+      setMode(data.mode === "local-preview" ? "local-preview" : "ai");
       setMessage(data.note ?? "Preview ready.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
@@ -172,15 +174,21 @@ export function SilteTryOnStudio() {
 
           <div className="mt-6 rounded-[22px] border border-[#2a2826] bg-[#111110] p-4">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">Preview result</p>
-            <div className="relative mt-4 min-h-[240px] overflow-hidden rounded-2xl bg-[#0B0B0A]">
-              {result ? (
-                <Image src={result} alt="Try-on preview result" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" unoptimized />
-              ) : (
-                <div className="flex min-h-[240px] flex-col items-center justify-center px-6 text-center">
-                  <Sparkles className="h-8 w-8 text-[#EAB308]/50" />
-                  <p className="mt-4 text-sm leading-7 text-white/45">Your generated preview will appear here.</p>
-                </div>
-              )}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">Side-by-side preview</p>
+              <span className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] ${mode === "ai" ? "bg-emerald-500/15 text-emerald-300" : "border border-[#EAB308]/30 bg-[#EAB308]/10 text-[#EAB308]"}`}>
+                {mode === "ai" ? "AI generated" : "Local preview mode"}
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#2a2826] bg-[#0B0B0A]">
+                {preview ? <Image src={preview} alt="Your photo" fill sizes="30vw" className="object-cover" unoptimized /> : null}
+                <p className="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-2 text-[11px] text-white/80">Your photo</p>
+              </div>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#EAB308]/30 bg-[#0B0B0A]">
+                {result ? <Image src={result} alt="Try-on preview result" fill sizes="30vw" className="object-cover" unoptimized /> : <div className="grid h-full place-items-center"><Sparkles className="h-7 w-7 text-[#EAB308]/45" /></div>}
+                <p className="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-2 text-[11px] text-[#EAB308]">Selected garment</p>
+              </div>
             </div>
             {result && (
               <a href={result} download="werabe-silte-tryon.png" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#EAB308] hover:text-[#f3d06a]">

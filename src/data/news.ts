@@ -1,4 +1,4 @@
-﻿import type { NewsPost } from "./types";
+import type { NewsPost } from "./types";
 
 const img = {
   city: "/images/worabe-city.svg",

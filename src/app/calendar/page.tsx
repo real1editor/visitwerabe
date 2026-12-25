@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CalendarList } from "@/components/calendar/CalendarList";
+import { DateConverter } from "@/components/calendar/DateConverter";
 
 export const metadata: Metadata = {
   title: "Calendar | Visit Werabe",
@@ -19,6 +20,7 @@ export default function CalendarPage() {
           </p>
         </div>
       </section>
+      <div className="mx-auto w-full max-w-[1680px] px-4 pt-12 sm:px-6 lg:px-8"><DateConverter /></div>
       <CalendarList />
     </main>
   );

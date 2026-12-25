@@ -1,4 +1,4 @@
-﻿import type { CultureTopic, CulinaryTradition } from "./types";
+import type { CultureTopic, CulinaryTradition } from "./types";
 
 const img = {
   city: "/images/worabe-city.svg",

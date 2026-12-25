@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { festivals, culinaryTraditions, heritageTimeline, historicalLeaders } from "@/data/culture";
+import { Phrasebook } from "@/components/culture/Phrasebook";
 
 const tabs = [
   { id: "all", label: "All" },
@@ -276,6 +277,7 @@ export function CultureContent() {
           </div>
         </section>
       )}
+      <Phrasebook />
     </main>
   );
 }

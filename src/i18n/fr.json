@@ -115,46 +115,46 @@
   "data": {
     "destinations": {
       "title": "Destinations",
-      "subtitle": "Explore Silte Zone",
-      "all": "All places",
+      "subtitle": "Explorer la zone de Silt'e",
+      "all": "Tous les lieux",
       "distance": "Distance",
-      "elevation": "Elevation",
-      "bestTime": "Best time",
-      "highlights": "Highlights",
-      "towns": "Town administrations",
+      "elevation": "Altitude",
+      "bestTime": "Meilleure période",
+      "highlights": "Points forts",
+      "towns": "Administrations des villes",
       "woredas": "Woredas"
     },
     "hotels": {
-      "title": "Hotels & Stays",
-      "subtitle": "Where to stay in Werabe",
-      "amenities": "Amenities",
-      "price": "Price range",
-      "location": "Location",
-      "open": "Open",
-      "planned": "Planned"
+      "title": "Hôtels et hébergements",
+      "subtitle": "Où séjourner à Werabe",
+      "amenities": "Services",
+      "price": "Gamme de prix",
+      "location": "Emplacement",
+      "open": "Ouvert",
+      "planned": "En projet"
     },
     "news": {
-      "title": "News & Updates",
-      "readMore": "Read full story",
+      "title": "Actualités",
+      "readMore": "Lire l'article complet",
       "categories": {
-        "all": "All updates",
-        "culture": "Culture & Events",
-        "tourism": "Tourism",
-        "infrastructure": "Infrastructure",
-        "announcement": "Announcements"
+        "all": "Toutes les actualités",
+        "culture": "Culture et événements",
+        "tourism": "Tourisme",
+        "infrastructure": "Infrastructures",
+        "announcement": "Annonces"
       }
     },
     "culture": {
-      "title": "Culture & Heritage",
+      "title": "Culture et patrimoine",
       "festivals": "Festivals",
-      "cuisine": "Culinary traditions",
-      "timeline": "Heritage timeline"
+      "cuisine": "Traditions culinaires",
+      "timeline": "Chronologie du patrimoine"
     },
     "invest": {
-      "title": "Invest in Werabe",
-      "pillars": "Investment pillars",
+      "title": "Investir à Werabe",
+      "pillars": "Piliers d'investissement",
       "contact": "Contact",
-      "leadership": "Leadership"
+      "leadership": "Direction"
     }
   }
 }

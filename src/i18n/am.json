@@ -114,47 +114,47 @@
   },
   "data": {
     "destinations": {
-      "title": "Destinations",
-      "subtitle": "Explore Silte Zone",
-      "all": "All places",
-      "distance": "Distance",
-      "elevation": "Elevation",
-      "bestTime": "Best time",
-      "highlights": "Highlights",
-      "towns": "Town administrations",
-      "woredas": "Woredas"
+      "title": "መዳረሻዎች",
+      "subtitle": "የስልጤ ዞንን ያስሱ",
+      "all": "ሁሉም ቦታዎች",
+      "distance": "ርቀት",
+      "elevation": "ከፍታ",
+      "bestTime": "ምርጥ ጊዜ",
+      "highlights": "ዋና መስህቦች",
+      "towns": "የከተማ አስተዳደሮች",
+      "woredas": "ወረዳዎች"
     },
     "hotels": {
-      "title": "Hotels & Stays",
-      "subtitle": "Where to stay in Werabe",
-      "amenities": "Amenities",
-      "price": "Price range",
-      "location": "Location",
-      "open": "Open",
-      "planned": "Planned"
+      "title": "ሆቴሎችና ማረፊያዎች",
+      "subtitle": "በወራቤ የት ማረፍ",
+      "amenities": "አገልግሎቶች",
+      "price": "የዋጋ ክልል",
+      "location": "አካባቢ",
+      "open": "ክፍት",
+      "planned": "በዝግጅት ላይ"
     },
     "news": {
-      "title": "News & Updates",
-      "readMore": "Read full story",
+      "title": "ዜናና ዝመናዎች",
+      "readMore": "ሙሉ ዜናውን ያንብቡ",
       "categories": {
-        "all": "All updates",
-        "culture": "Culture & Events",
-        "tourism": "Tourism",
-        "infrastructure": "Infrastructure",
-        "announcement": "Announcements"
+        "all": "ሁሉም ዝመናዎች",
+        "culture": "ባህልና ዝግጅቶች",
+        "tourism": "ቱሪዝም",
+        "infrastructure": "መሰረተ ልማት",
+        "announcement": "ማስታወቂያዎች"
       }
     },
     "culture": {
-      "title": "Culture & Heritage",
-      "festivals": "Festivals",
-      "cuisine": "Culinary traditions",
-      "timeline": "Heritage timeline"
+      "title": "ባህልና ቅርስ",
+      "festivals": "በዓላት",
+      "cuisine": "የምግብ ባህል",
+      "timeline": "የቅርስ ጊዜ መስመር"
     },
     "invest": {
-      "title": "Invest in Werabe",
-      "pillars": "Investment pillars",
-      "contact": "Contact",
-      "leadership": "Leadership"
+      "title": "በወራቤ ኢንቨስት ያድርጉ",
+      "pillars": "የኢንቨስትመንት ዘርፎች",
+      "contact": "መገናኛ",
+      "leadership": "አመራር"
     }
   }
 }

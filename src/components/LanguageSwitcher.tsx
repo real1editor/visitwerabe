@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ChevronDown, Globe } from "lucide-react";
 import { useI18n, type Lang } from "@/i18n/I18nProvider";

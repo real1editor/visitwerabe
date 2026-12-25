@@ -6,10 +6,16 @@ import am from "@/i18n/am.json";
 import stv from "@/i18n/stv.json";
 import ar from "@/i18n/ar.json";
 import fr from "@/i18n/fr.json";
+import om from "@/i18n/om.json";
+import ti from "@/i18n/ti.json";
+import so from "@/i18n/so.json";
+import es from "@/i18n/es.json";
+import pt from "@/i18n/pt.json";
+import zh from "@/i18n/zh.json";
 
-export type Lang = "en" | "am" | "stv" | "ar" | "fr" | "om";
-// Oromo falls back to English copy until a dedicated translation is added.
-const dicts: Record<Lang, unknown> = { en, am, stv, ar, fr, om: en };
+export type Lang = "en" | "am" | "om" | "ti" | "so" | "fr" | "es" | "pt" | "ar" | "zh" | "stv";
+// New locales start from the English dictionary and override localized UI labels.
+const dicts: Record<Lang, unknown> = { en, am, om, ti, so, fr, es, pt, ar, zh, stv };
 
 type Ctx = { lang: Lang; setLang: (lang: Lang) => void; t: (key: string) => string };
 const I18nContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: () => "" });
